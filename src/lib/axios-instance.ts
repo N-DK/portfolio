@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from "axios";
 
 const paramsSerializer = (params: Record<string, unknown>) => {
   const parts: string[] = [];
@@ -10,7 +10,7 @@ const paramsSerializer = (params: Record<string, unknown>) => {
       parts.push(`${key}=${encodeURIComponent(String(value))}`);
     }
   }
-  return parts.join('&');
+  return parts.join("&");
 };
 
 export const AxiosInstance = axios.create({

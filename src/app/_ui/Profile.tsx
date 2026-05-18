@@ -1,6 +1,6 @@
 "use client";
 
-import WrapperSection from "./WrapperSection";
+import WrapperSection from "../../components/WrapperSection";
 import { motion, Variants } from "framer-motion";
 import { Download } from "lucide-react";
 import Image from "next/image";

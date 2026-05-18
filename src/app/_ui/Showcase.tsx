@@ -1,7 +1,7 @@
 "use client";
 
-import WrapperContent from "@/app/_ui/WrapperContent";
-import WrapperSection from "./WrapperSection";
+import WrapperContent from "@/components/WrapperContent";
+import WrapperSection from "../../components/WrapperSection";
 import ShowcaseCarousel from "@/components/ShowcaseCarousel";
 
 const items = [

@@ -1,13 +1,18 @@
-"use client";
-
+import { GitHubUserInfo, projectServices } from "@/services";
 import Image from "next/image";
 
-export default function Info() {
+async function getInfo(): Promise<GitHubUserInfo | null> {
+  const res = await projectServices.getInfo();
+  return res.data;
+}
+
+export default async function Info() {
+  const info = await getInfo();
   return (
     <div className="flex items-center">
       <div className="w-[50px] h-[50px] rounded-full overflow-hidden relative">
         <Image
-          src="/ava.jpg"
+          src={info?.avatar_url || "/ava.jpg"}
           alt="Avatar"
           fill
           className="object-cover"
@@ -17,10 +22,8 @@ export default function Info() {
         />
       </div>
       <div className="ml-4">
-        <h3 className="text-[16px] text-foreground font-bold">Khoa Ngo</h3>
-        <p className="text-[14px] text-muted-foreground">
-          Full Stack Developer
-        </p>
+        <h3 className="text-[16px] text-foreground font-bold">{info?.login}</h3>
+        <p className="text-[14px] text-muted-foreground">{info?.name}</p>
       </div>
     </div>
   );

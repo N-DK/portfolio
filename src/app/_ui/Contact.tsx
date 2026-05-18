@@ -1,7 +1,7 @@
 "use client";
 
-import WrapperContent from "@/app/_ui/WrapperContent";
-import WrapperSection from "./WrapperSection";
+import WrapperContent from "@/components/WrapperContent";
+import WrapperSection from "../../components/WrapperSection";
 import Link from "next/link";
 import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";

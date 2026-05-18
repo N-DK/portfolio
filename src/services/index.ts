@@ -1,2 +1,2 @@
-export { default as trailerServices } from "./showcase.service";
+export { default as projectServices } from "./project.service";
 export * from "./type";

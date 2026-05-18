@@ -1,4 +1,3 @@
-import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import NProgressProvider from "@/components/NProgress";
 import QueryProvider from "@/provider/QueryProvider";

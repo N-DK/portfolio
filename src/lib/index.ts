@@ -16,10 +16,10 @@ export function parseJSON(
 ): IBaseResponse<any> {
   const { data, status, statusText } = response;
 
-  if (typeof data === "object") {
-    return data;
-  }
-  return { data: null, status: status, success: false, message: statusText };
+  // if (typeof data === "object") {
+  //   return data;
+  // }
+  return { data: data, status: status, success: true, message: statusText };
 }
 
 /**

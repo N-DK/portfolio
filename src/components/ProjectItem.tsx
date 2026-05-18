@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FaGithub, FaLaptopCode, FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
+import languageColors from "@/constants/languageColors";
 
 type ProjectItemProps = {
   title: string;
@@ -23,14 +24,11 @@ export default function ProjectItem({
 }: ProjectItemProps) {
   return (
     <motion.div
-      // A — Fade up khi mount / scroll vào view
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
-      // B — Hover lift
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      // C — Tap scale
       whileTap={{ scale: 0.97, transition: { duration: 0.1 } }}
       className="border rounded-lg border-solid border-repo-border p-4 cursor-pointer"
     >
@@ -38,7 +36,9 @@ export default function ProjectItem({
         <FaLaptopCode />
         <Link
           className="font-medium text-[.9rem] leading-normal text-repo hover:underline underline-offset-2 transition-all duration-300 ease-in-out"
-          href={""}
+          href={`https://github.com/N-DK/${title}`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {title}
         </Link>
@@ -48,7 +48,12 @@ export default function ProjectItem({
       </p>
       <div className="flex items-center gap-6 mt-[30px] text-[.7rem]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-orange-500" />
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{
+              backgroundColor: languageColors[programmingLanguage] ?? "#6b7280",
+            }}
+          />
           {programmingLanguage}
         </div>
         <span className="flex items-center gap-1">
