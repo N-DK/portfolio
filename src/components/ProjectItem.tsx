@@ -43,10 +43,10 @@ export default function ProjectItem({
           {title}
         </Link>
       </div>
-      <p className="mt-[10px] text-[.8rem] leading-normal font-light text-light">
+      <p className="mt-2.5 text-[.8rem] leading-normal font-light text-light">
         {des}
       </p>
-      <div className="flex items-center gap-6 mt-[30px] text-[.7rem]">
+      <div className="flex items-center gap-6 mt-7.5 text-[.7rem]">
         <div className="flex items-center gap-2">
           <span
             className="w-2 h-2 rounded-full"

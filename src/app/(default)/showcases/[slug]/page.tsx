@@ -34,7 +34,7 @@ export default function WatchPage({ params, searchParams }: PageProps) {
 
   return (
     <main>
-      <div>check</div>
+      <div>check {titleId}</div>
     </main>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Help Center",
-  description: "Get help with your MEM Movies account, streaming, and more.",
+  title: "Showcase",
+  description: "Explore my projects and contributions on GitHub.",
 };
 
 export default function RootLayout({
@@ -10,9 +10,5 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

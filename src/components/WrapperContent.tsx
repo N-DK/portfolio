@@ -29,7 +29,7 @@ export default function WrapperContent({
   info,
 }: WrapperContentProps) {
   return (
-    <div className="w-full min-h-[500px] relative">
+    <div className="w-full min-h-125 relative">
       <div className={"flex justify-between items-center"}>
         <div className="">
           <motion.h2
@@ -43,7 +43,7 @@ export default function WrapperContent({
             {title}
           </motion.h2>
           <motion.p
-            className="max-w-[600px] mb-2 font-light leading-[1.7] text-muted-foreground"
+            className="max-w-150 mb-2 font-light leading-[1.7] text-muted-foreground"
             custom={1}
             initial="hidden"
             whileInView="visible"

@@ -1,9 +1,5 @@
-import ShowcasesContent from "./_ui/ShowcasesContent";
+import { notFound } from "next/navigation";
 
-export default function ShowcasePage({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return <ShowcasesContent>{children}</ShowcasesContent>;
+export default function ShowcasesPage() {
+  notFound();
 }

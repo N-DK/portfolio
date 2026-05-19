@@ -44,7 +44,7 @@ export default function NextSection() {
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
           onClick={handleClick}
-          className="fixed -bottom-2 left-1/2 z-10 flex h-[60px] w-[100px] -translate-x-1/2 cursor-pointer"
+          className="fixed -bottom-2 left-1/2 z-10 flex h-15 w-25 -translate-x-1/2 cursor-pointer"
         >
           <motion.div
             whileHover={{ y: -6 }}

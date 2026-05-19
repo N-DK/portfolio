@@ -5,6 +5,7 @@ import WrapperSection from "../../components/WrapperSection";
 import ProjectItem from "@/components/ProjectItem";
 import { useRepoQuery } from "@/queries/repo.query";
 import { GitHubRepo } from "@/services";
+import Info from "@/components/Info";
 
 function ProjectSkeleton() {
   return (
@@ -21,7 +22,7 @@ function ProjectSkeleton() {
   );
 }
 
-export default function Project({ info }: { info: React.ReactNode }) {
+export default function Project() {
   const { data, isLoading } = useRepoQuery();
 
   const repos: GitHubRepo[] = data?.data || [];
@@ -31,7 +32,7 @@ export default function Project({ info }: { info: React.ReactNode }) {
       <WrapperContent
         title="Projects."
         des="These are my open source projects which are fetched directly from Github. If you're a developer, feel free to make a pull request!"
-        info={info}
+        info={<Info />}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
           {isLoading

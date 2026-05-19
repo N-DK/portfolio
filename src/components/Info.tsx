@@ -1,24 +1,40 @@
-import { GitHubUserInfo, projectServices } from "@/services";
+"use client";
+
+import { GitHubUserInfo } from "@/services";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
-async function getInfo(): Promise<GitHubUserInfo | null> {
-  const res = await projectServices.getInfo();
-  return res.data;
-}
+export default function Info() {
+  const [info, setInfo] = useState<GitHubUserInfo | null>(null);
 
-export default async function Info() {
-  const info = await getInfo();
+  useEffect(() => {
+    const fetchInfo = async () => {
+      try {
+        const res = await fetch("/api/project/info", {
+          next: { revalidate: 60 },
+        });
+        if (res.ok) {
+          const { data }: { data: GitHubUserInfo } = await res.json();
+
+          setInfo(data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchInfo();
+  }, []);
+
   return (
     <div className="flex items-center">
-      <div className="w-[50px] h-[50px] rounded-full overflow-hidden relative">
+      <div className="w-12.5 h-12.5 rounded-full overflow-hidden relative">
         <Image
           src={info?.avatar_url || "/ava.jpg"}
           alt="Avatar"
           fill
           className="object-cover"
-          style={{
-            objectPosition: "center center",
-          }}
+          style={{ objectPosition: "center center" }}
         />
       </div>
       <div className="ml-4">

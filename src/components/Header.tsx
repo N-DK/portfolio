@@ -66,7 +66,7 @@ export default function Header() {
                 {activeIndex === index && (
                   <motion.div
                     layoutId="underline"
-                    className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-destructive"
+                    className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-destructive"
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
@@ -74,14 +74,14 @@ export default function Header() {
             ))}
           </nav>
           {!mounted ? (
-            <div className="h-[20px] w-[40px] animate-pulse rounded-full bg-muted" />
+            <div className="h-5 w-10 animate-pulse rounded-full bg-muted" />
           ) : (
             <button
               onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="relative flex h-[20px] w-[40px] items-center rounded-full bg-muted px-1 transition-all duration-300"
+              className="relative flex h-5 w-10 items-center rounded-full bg-muted px-1 transition-all duration-300"
             >
               <div
-                className={`h-[25px] w-[25px] left-0 top-[50%] translate-y-[-50%] absolute rounded-full bg-foreground shadow-lg transition-transform duration-300 ${
+                className={`h-6.25 w-6.25 left-0 top-[50%] translate-y-[-50%] absolute rounded-full bg-foreground shadow-lg transition-transform duration-300 ${
                   isDark ? "translate-x-4" : "translate-x-0"
                 }`}
               >

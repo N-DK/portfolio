@@ -57,7 +57,7 @@ export default function Contact() {
         </motion.p>
 
         {/* Social icons */}
-        <div className="flex w-[80px] justify-between">
+        <div className="flex w-20 justify-between">
           {[
             { icon: <FaGithub />, href: "" },
             { icon: <FaLinkedinIn />, href: "" },
