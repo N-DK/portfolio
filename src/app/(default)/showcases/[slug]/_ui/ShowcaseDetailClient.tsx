@@ -4,6 +4,42 @@ import Image from "next/image";
 import Link from "next/link";
 import ShowcaseNav from "@/components/ShowcaseNav";
 import { useShowcasePager } from "@/queries/showcase.query";
+import { motion, Variants } from "framer-motion";
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay },
+  }),
+};
+
+const fadeIn: Variants = {
+  hidden: { opacity: 0 },
+  show: (delay = 0) => ({
+    opacity: 1,
+    transition: { duration: 0.5, ease: "easeOut", delay },
+  }),
+};
+
+const staggerContainer: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const staggerItem: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] },
+  },
+};
 
 export default function ShowcaseDetailClient({ slug }: { slug: string }) {
   const { showcase, prev, next } = useShowcasePager(slug);
@@ -13,62 +49,101 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
   return (
     <main>
       <div className="mx-auto w-full max-w-230 px-5 pt-10 pb-20">
-        <header className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-2xl font-semibold leading-6 tracking-tight text-foreground font-roboto-slab"
-          >
-            Khoa <br /> Ngo.
-          </Link>
-          <ShowcaseNav
-            href="/#showcases"
-            label="Back"
-            direction="left"
-            variant="back"
-          />
-        </header>
+        {/* Header */}
+        <motion.header
+          className="flex items-center justify-between"
+          initial="hidden"
+          animate="show"
+          variants={staggerContainer}
+        >
+          <motion.div variants={staggerItem}>
+            <Link
+              href="/"
+              className="text-2xl font-semibold leading-6 tracking-tight text-foreground font-roboto-slab"
+            >
+              Khoa <br /> Ngo.
+            </Link>
+          </motion.div>
+
+          <motion.div variants={staggerItem}>
+            <ShowcaseNav
+              href="/#showcases"
+              label="Back"
+              direction="left"
+              variant="back"
+            />
+          </motion.div>
+        </motion.header>
 
         <article className="mt-10">
-          <h1 className="text-foreground font-bold text-[2rem] leading-[1.1]">
+          {/* Title */}
+          <motion.h1
+            className="text-foreground font-bold text-[2rem] leading-[1.1]"
+            initial="hidden"
+            animate="show"
+            custom={0.05}
+            variants={fadeUp}
+          >
             {showcase.title}
-          </h1>
+          </motion.h1>
 
-          {(showcase.intro?.length ? showcase.intro : [showcase.summary]).map(
-            (p) => (
-              <p
-                key={p}
-                className="mt-6 text-muted-foreground font-light leading-[1.8]"
-              >
-                {p}
-              </p>
-            ),
-          )}
+          {/* Intro paragraphs */}
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={staggerContainer}
+          >
+            {(showcase.intro?.length ? showcase.intro : [showcase.summary]).map(
+              (p) => (
+                <motion.p
+                  key={p}
+                  variants={staggerItem}
+                  className="mt-6 text-muted-foreground font-light leading-[1.8]"
+                >
+                  {p}
+                </motion.p>
+              ),
+            )}
+          </motion.div>
 
+          {/* Quote */}
           {showcase.quote && (
-            <blockquote className="mt-8 border-l-4 border-border pl-5">
+            <motion.blockquote
+              className="mt-8 border-l-4 border-border pl-5"
+              initial="hidden"
+              animate="show"
+              custom={0.2}
+              variants={fadeUp}
+            >
               <p className="text-foreground/90 italic leading-[1.8]">
                 {showcase.quote.text}
               </p>
               <p className="mt-3 text-muted-foreground">
                 — {showcase.quote.author}
               </p>
-            </blockquote>
+            </motion.blockquote>
           )}
 
-          <div className="mt-10 flex flex-wrap gap-10">
+          {/* Meta: TechStack + Links */}
+          <motion.div
+            className="mt-10 flex flex-wrap gap-10"
+            initial="hidden"
+            animate="show"
+            variants={staggerContainer}
+          >
             {!!showcase.techStack?.length && (
-              <div>
+              <motion.div variants={staggerItem}>
                 <div className="text-light font-semibold">TechStack</div>
                 <div className="mt-3 flex flex-col gap-2 text-muted-foreground font-light">
                   {showcase.techStack.map((t) => (
                     <div key={t}>{t}</div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {showcase.links?.repo && (
-              <div>
+              <motion.div variants={staggerItem}>
                 <div className="text-light font-semibold">Github</div>
                 <div className="mt-3">
                   <Link
@@ -80,11 +155,11 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                     Repository
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {showcase.links?.demo && (
-              <div>
+              <motion.div variants={staggerItem}>
                 <div className="text-light font-semibold">Demo</div>
                 <div className="mt-3">
                   <Link
@@ -96,11 +171,21 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                     View site
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.div>
 
-          <div className="mt-12 relative w-full aspect-video rounded-md overflow-hidden bg-shade">
+          {/* Cover image — scale up từ nhỏ hơn */}
+          <motion.div
+            className="mt-12 relative w-full aspect-video rounded-md overflow-hidden bg-shade"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.6,
+              ease: [0.25, 0.1, 0.25, 1],
+              delay: 0.15,
+            }}
+          >
             <Image
               src={showcase.coverImage}
               alt={showcase.title}
@@ -108,34 +193,58 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
               className="object-cover object-center"
               priority
             />
-          </div>
+          </motion.div>
 
+          {/* Sections — dùng whileInView để trigger khi scroll đến */}
           {showcase.sections?.map((section) => (
-            <section key={section.title} className="mt-16">
-              <h2 className="text-foreground font-bold text-[1.51572rem] leading-[1.1]">
+            <motion.section
+              key={section.title}
+              className="mt-16"
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={staggerContainer}
+            >
+              <motion.h2
+                variants={staggerItem}
+                className="text-foreground font-bold text-[1.51572rem] leading-[1.1]"
+              >
                 {section.title}
-              </h2>
+              </motion.h2>
 
               {section.paragraphs.map((p) => (
-                <p
+                <motion.p
                   key={p}
+                  variants={staggerItem}
                   className="mt-6 text-muted-foreground font-light leading-[1.8]"
                 >
                   {p}
-                </p>
+                </motion.p>
               ))}
 
               {!!section.images?.length && (
-                <div
+                <motion.div
                   className={`mt-10 grid gap-4 ${
                     section.images.length > 1
                       ? "grid-cols-1 sm:grid-cols-2"
                       : "grid-cols-1"
                   }`}
+                  variants={staggerContainer}
                 >
                   {section.images.map((src) => (
-                    <div
+                    <motion.div
                       key={src}
+                      variants={{
+                        hidden: { opacity: 0, scale: 0.97 },
+                        show: {
+                          opacity: 1,
+                          scale: 1,
+                          transition: {
+                            duration: 0.5,
+                            ease: [0.25, 0.1, 0.25, 1],
+                          },
+                        },
+                      }}
                       className="relative w-full aspect-video rounded-md overflow-hidden bg-shade"
                     >
                       <Image
@@ -144,17 +253,31 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                         fill
                         className="object-cover object-center"
                       />
-                    </div>
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
               )}
-            </section>
+            </motion.section>
           ))}
 
-          <hr className="mt-16 border-border" />
+          {/* Divider */}
+          <motion.hr
+            className="mt-16 border-border"
+            initial={{ scaleX: 0, originX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          />
 
-          <nav className="mt-10 flex items-start justify-between">
-            <div>
+          {/* Pager nav */}
+          <motion.nav
+            className="mt-10 flex items-start justify-between"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+          >
+            <motion.div variants={staggerItem}>
               {prev?.slug && prev?.title && (
                 <ShowcaseNav
                   href={`/showcases/${prev.slug}`}
@@ -164,8 +287,8 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                   variant="pager"
                 />
               )}
-            </div>
-            <div>
+            </motion.div>
+            <motion.div variants={staggerItem}>
               {next?.slug && next?.title && (
                 <ShowcaseNav
                   href={`/showcases/${next.slug}`}
@@ -175,8 +298,8 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                   variant="pager"
                 />
               )}
-            </div>
-          </nav>
+            </motion.div>
+          </motion.nav>
         </article>
       </div>
     </main>
