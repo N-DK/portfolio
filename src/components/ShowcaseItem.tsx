@@ -23,7 +23,7 @@ export default function ShowcaseItem({
 }: ShowcaseItemProps) {
   return (
     <motion.div
-      className="max-w-87.5 w-full"
+      className="w-full"
       // Fade up khi scroll vào view
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}

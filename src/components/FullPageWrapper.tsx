@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import { animate, useMotionValue } from "framer-motion";
 import { SectionId, useSectionStore } from "@/stores/section.store";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { BREAKPOINTS } from "@/constants/breakpoints";
+import Link from "next/link";
 
 const SECTIONS = ["profile", "showcases", "projects", "contact"];
 
@@ -17,6 +20,7 @@ export default function FullPageWrapper({
 }) {
   const activeSection = useSectionStore((s) => s.activeSection);
   const setActiveSection = useSectionStore((s) => s.setActiveSection);
+  const isMobile = useMediaQuery(BREAKPOINTS.isMobile);
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const isSnapping = useRef(false);
@@ -53,6 +57,7 @@ export default function FullPageWrapper({
     };
 
     const handleWheel = (e: WheelEvent) => {
+      if (isMobile) return;
       e.preventDefault();
       if (isSnapping.current) return;
 
@@ -87,6 +92,7 @@ export default function FullPageWrapper({
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isMobile) return;
       if (isSnapping.current) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
@@ -113,7 +119,7 @@ export default function FullPageWrapper({
       container.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [scrollY, setActiveSection]);
+  }, [scrollY, setActiveSection, isMobile]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -154,13 +160,23 @@ export default function FullPageWrapper({
       ref={containerRef}
       className="h-screen overflow-y-scroll overscroll-none"
     >
+      {isMobile && (
+        <div className="px-6  py-8 flex relative w-screen items-center">
+          <Link
+            href="/"
+            className=" absolute h-6 left-6 text-2xl font-semibold leading-6 tracking-tight text-foreground font-roboto-slab"
+          >
+            Khoa <br /> Ngo.
+          </Link>
+        </div>
+      )}
       {(children as React.ReactNode[]).map((child, i) => (
         <div
           key={i}
           ref={(el) => {
             sectionRefs.current[i] = el;
           }}
-          className="h-screen w-full"
+          className={`${isMobile ? "" : "h-screen w-full"}`}
         >
           {child}
         </div>

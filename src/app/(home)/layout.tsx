@@ -1,8 +1,5 @@
 import Header from "@/components/Header";
-import NextSection from "@/components/NextSection";
-import PageIndicator from "@/components/PageIndicator";
-import ScrollDownIndicator from "@/components/ScrollDownIndicator";
-import SocialMediaIndicator from "@/components/SocialMediaIndicator";
+import HomeIndicators from "@/components/HomeIndicators";
 
 export default function HomeLayout({
   children,
@@ -13,11 +10,7 @@ export default function HomeLayout({
     <>
       <Header />
       {children}
-      <NextSection />
-      <PageIndicator />
-      <ScrollDownIndicator />
-      <SocialMediaIndicator />
+      <HomeIndicators />
     </>
   );
 }
-

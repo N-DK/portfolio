@@ -2,9 +2,10 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
 import ShowcaseItem from "@/components/ShowcaseItem";
 import { useCallback, useEffect, useState } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { BREAKPOINTS } from "@/constants/breakpoints";
 
 type ShowcaseItemProps = {
   title: string;
@@ -19,10 +20,15 @@ export default function ShowcaseCarousel({
 }: {
   items?: ShowcaseItemProps[];
 }) {
+  const isMobile = useMediaQuery(BREAKPOINTS.isMobile);
+  const isLg = useMediaQuery(BREAKPOINTS.lg);
+
+  const slidesToScroll = isLg ? 4 : isMobile ? 1 : 2;
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "start",
-    slidesToScroll: 4, // scroll 4 cùng lúc như trong ảnh
+    slidesToScroll,
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -75,15 +81,15 @@ export default function ShowcaseCarousel({
           />
         ))}
 
-        {canScrollNext && (
+        {/* {canScrollNext && (
           <button
             onClick={() => emblaApi?.scrollNext()}
             aria-label="Next"
-            className="absolute top-[-22%] right-4 w-8 h-8 flex items-center justify-center border border-muted-foreground/30 rounded-full text-foreground hover:bg-muted-foreground/10 transition-all"
+            className="absolute top-[28%] right-4 w-8 h-8 flex items-center justify-center border border-muted-foreground/30 rounded-full text-foreground hover:bg-muted-foreground/10 transition-all"
           >
             ›
           </button>
-        )}
+        )} */}
       </div>
     </div>
   );
