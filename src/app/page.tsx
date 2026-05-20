@@ -1,7 +1,7 @@
-import Profile from "@/app/_ui/Profile";
-import Showcase from "./_ui/Showcase";
-import Project from "./_ui/Project";
-import Contact from "./_ui/Contact";
+import Profile from "@/app/components/Profile";
+import Showcase from "./components/Showcase";
+import Project from "./components/Project";
+import Contact from "./components/Contact";
 import FullPageWrapper from "../components/FullPageWrapper";
 
 export default async function Home() {

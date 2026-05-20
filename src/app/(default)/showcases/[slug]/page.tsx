@@ -1,14 +1,9 @@
-import { Suspense, Fragment, use } from "react";
-import {
-  capitalize,
-  extractIdFromSlug,
-  extractTitleFromSlug,
-} from "@/utils/string";
+import { use } from "react";
+import { capitalize, extractTitleFromSlug } from "@/utils/string";
 import { Metadata } from "next";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ play?: string }>;
 }
 
 export async function generateMetadata({
@@ -19,22 +14,17 @@ export async function generateMetadata({
 
   return {
     title: finalTitle,
-    description: `Watch ${finalTitle} on Mem.`,
+    description: `Showcase of ${finalTitle} - a project that demonstrates the capabilities of our platform and serves as an example for developers. Explore the features and functionalities of ${finalTitle} through this showcase.`,
   };
 }
 
-export default function WatchPage({ params, searchParams }: PageProps) {
+export default function ShowcasePage({ params }: PageProps) {
   const resolvedParams = use(params);
-  const resolvedSearchParams = use(searchParams);
-
   const slug = resolvedParams.slug;
-  const play = resolvedSearchParams?.play;
-
-  const titleId = extractIdFromSlug(slug);
 
   return (
     <main>
-      <div>check {titleId}</div>
+      <div>check {slug}</div>
     </main>
   );
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
 
-const fadeUpVariants: Variants = {
+const FADE_UP_VARIANTS: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (i: number) => ({
     opacity: 1,
@@ -19,7 +19,7 @@ const fadeUpVariants: Variants = {
   }),
 };
 
-const iconVariants: Variants = {
+const ICON_VARIANTS: Variants = {
   hidden: { opacity: 0, scale: 0.6 },
   visible: (i: number) => ({
     opacity: 1,
@@ -46,7 +46,7 @@ export default function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          variants={fadeUpVariants}
+          variants={FADE_UP_VARIANTS}
         >
           <Link
             href={`mailto:${"ngodangkhoawork271103@gmail.com"}`}
@@ -69,7 +69,7 @@ export default function Contact() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
-              variants={iconVariants}
+              variants={ICON_VARIANTS}
               whileHover={{ scale: 1.25, rotate: 6 }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 300, damping: 15 }}

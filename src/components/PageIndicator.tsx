@@ -25,7 +25,7 @@ export default function PageIndicator() {
   };
 
   return (
-    <div className="flex w-[35px] h-[100px] fixed top-1/2 transform -translate-y-1/2 z-9999 items-start justify-center flex-col ml-6 md:ml-10 lg:ml-14">
+    <div className="flex w-8.75 h-25 fixed top-1/2 transform -translate-y-1/2 z-9999 items-start justify-center flex-col ml-6 md:ml-10 lg:ml-14">
       {SECTIONS.map((section, i) => {
         const isActive = i === activeIndex;
 
@@ -36,7 +36,7 @@ export default function PageIndicator() {
             className="relative overflow-hidden w-full h-5 flex items-center cursor-pointer rounded-full"
           >
             <motion.div
-              className="h-[2px] rounded-full bg-foreground"
+              className="h-0.5 rounded-full bg-foreground"
               initial={false}
               animate={{
                 width: isActive ? "100%" : "70%",
