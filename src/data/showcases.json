@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "mrental",
+    "title": "mRental",
+    "summary": "Rental car platform.",
+    "coverImage": "https://picsum.photos/1200/675?random=11",
+    "techStack": ["Next.js", "TypeScript", "TailwindCSS"],
+    "links": {
+      "demo": "https://example.com",
+      "repo": "https://github.com/example/mrental"
+    },
+    "intro": [
+      "This is a highlight project where I focused on building a clean booking flow with consistent UI.",
+      "The goal was to keep the experience fast and predictable across devices."
+    ],
+    "quote": {
+      "text": "With the given tech stack, I want a fully functional product with CI/CD and Cloud in 10 weeks.",
+      "author": "Client / Mentor"
+    },
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "Build an end-to-end rental experience that users can understand quickly.",
+          "Practice planning, execution, and shipping with a consistent theme."
+        ],
+        "images": ["https://picsum.photos/1200/675?random=12"]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "Prototype the UI, define the data model, then implement reusable components.",
+          "Ship in small iterations and continuously improve UX and performance."
+        ],
+        "images": [
+          "https://picsum.photos/1200/675?random=13",
+          "https://picsum.photos/1200/675?random=14"
+        ]
+      },
+      {
+        "title": "Lesson learned",
+        "paragraphs": [
+          "Theme consistency makes pages feel like one product.",
+          "Clear data shape simplifies rendering and future updates."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "project-2",
+    "title": "Project 2",
+    "summary": "Description...",
+    "description": "A sample showcase item stored in the local `data/` folder.",
+    "coverImage": "https://picsum.photos/1200/675?random=21",
+    "images": ["https://picsum.photos/1200/675?random=22"],
+    "techStack": ["React", "TypeScript"],
+    "highlights": ["Example highlight 1", "Example highlight 2"],
+    "links": {
+      "demo": "https://example.com",
+      "repo": "https://github.com/example/project-2"
+    }
+  }
+]

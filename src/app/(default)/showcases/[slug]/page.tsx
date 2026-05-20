@@ -1,6 +1,6 @@
-import { use } from "react";
-import { capitalize, extractTitleFromSlug } from "@/utils/string";
 import { Metadata } from "next";
+import { capitalize, extractTitleFromSlug } from "@/utils/string";
+import ShowcaseDetailClient from "./_ui/ShowcaseDetailClient";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,13 +18,7 @@ export async function generateMetadata({
   };
 }
 
-export default function ShowcasePage({ params }: PageProps) {
-  const resolvedParams = use(params);
-  const slug = resolvedParams.slug;
-
-  return (
-    <main>
-      <div>check {slug}</div>
-    </main>
-  );
+export default async function ShowcaseSlugPage({ params }: PageProps) {
+  const { slug } = await params;
+  return <ShowcaseDetailClient slug={slug} />;
 }

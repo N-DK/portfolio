@@ -146,3 +146,40 @@ export interface GitHubRepo {
   watchers: number;
   default_branch: string;
 }
+
+// SHOWCASE
+
+export type ShowcaseLinks = {
+  demo?: string;
+  repo?: string;
+};
+
+export interface Showcase {
+  slug: string;
+  title: string;
+  summary: string;
+  description?: string;
+  coverImage: string;
+  images?: string[];
+  techStack: string[];
+  highlights?: string[];
+  links?: ShowcaseLinks;
+  intro?: string[];
+  quote?: {
+    text: string;
+    author: string;
+  };
+  sections?: Array<{
+    title: string;
+    paragraphs: string[];
+    images?: string[];
+  }>;
+}
+
+export interface ShowcaseListItem {
+  slug: string;
+  title: string;
+  summary: string;
+  coverImage: string;
+  techStack: string[];
+}

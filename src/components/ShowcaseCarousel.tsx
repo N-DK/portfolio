@@ -11,6 +11,7 @@ type ShowcaseItemProps = {
   des: string;
   slug: string;
   image_url: string;
+  techStack: string[];
 };
 
 export default function ShowcaseCarousel({

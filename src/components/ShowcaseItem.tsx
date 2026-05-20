@@ -9,6 +9,7 @@ type ShowcaseItemProps = {
   des: string;
   slug: string;
   image_url: string;
+  techStack: string[];
   index?: number;
 };
 
@@ -18,10 +19,11 @@ export default function ShowcaseItem({
   slug,
   image_url = "/ava.jpg",
   index = 0,
+  techStack = [],
 }: ShowcaseItemProps) {
   return (
     <motion.div
-      className="max-w-[350px] w-full"
+      className="max-w-87.5 w-full"
       // Fade up khi scroll vào view
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +35,7 @@ export default function ShowcaseItem({
         <motion.div whileHover="hover" initial="rest" animate="rest">
           <Link className="w-full block" href={`/showcases/${slug}`}>
             <motion.div
-              className="h-[233px] relative"
+              className="h-58.25 relative"
               variants={{
                 rest: { scale: 1 },
                 hover: { scale: 1.05 },
@@ -67,7 +69,7 @@ export default function ShowcaseItem({
               }}
               transition={{ duration: 0.3, delay: 0.1, ease: "easeOut" }}
             >
-              {["NodeJS", "React", "TypeScript", "MongoDB"].map((tag) => (
+              {techStack.map((tag) => (
                 <span
                   key={tag}
                   className="text-[.7em] inline-block bg-transparent text-white font-medium border-2 border-white py-[.2em] px-[1em] rounded-full mr-[.5em] mb-[.5em]"

@@ -21,7 +21,7 @@ export default function PageIndicator() {
   }, []);
 
   const handleClick = (section: string) => {
-    window.location.hash = section;
+    window.location.href = `/#${section}`;
   };
 
   return (

@@ -3,6 +3,7 @@
 import { useAppStore } from "@/stores/app.store";
 import { usePathname, useSearchParams } from "next/navigation";
 import NProgress from "nprogress";
+// @ts-ignore: side-effect import for global CSS
 import "nprogress/nprogress.css";
 import { Suspense, useEffect, useRef } from "react";
 

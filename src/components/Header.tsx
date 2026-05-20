@@ -50,9 +50,9 @@ export default function Header() {
         <div className="flex items-start gap-8">
           <nav className="hidden md:flex items-center gap-8">
             {TABS.map((tab, index) => (
-              <a
+              <Link
                 key={tab}
-                href={`#${tab.toLowerCase()}`}
+                href={`/#${tab.toLowerCase()}`}
                 onClick={() => setActiveIndex(index)}
                 className="relative pb-2 text-sm font-medium tracking-wide transition-colors duration-300 cursor-pointer"
                 style={{
@@ -70,7 +70,7 @@ export default function Header() {
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
-              </a>
+              </Link>
             ))}
           </nav>
           {!mounted ? (

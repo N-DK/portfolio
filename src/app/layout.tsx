@@ -1,15 +1,11 @@
-import Header from "@/components/Header";
 import NProgressProvider from "@/components/NProgress";
 import QueryProvider from "@/provider/QueryProvider";
 import type { Metadata } from "next";
 import { Roboto_Slab, Montserrat } from "next/font/google";
 import { Suspense } from "react";
+// @ts-ignore: side-effect import for global CSS
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import NextSection from "@/components/NextSection";
-import PageIndicator from "@/components/PageIndicator";
-import ScrollDownIndicator from "@/components/ScrollDownIndicator";
-import SocialMediaIndicator from "@/components/SocialMediaIndicator";
 const robotoSlab = Roboto_Slab({
   subsets: ["latin"],
   weight: ["400", "600"],
@@ -41,7 +37,6 @@ export default function RootLayout({
         className={`${montserrat.variable} ${robotoSlab.variable} antialiased relative min-h-screen`}
       >
         <ThemeProvider attribute="class" enableSystem defaultTheme="system">
-          <Header />
           <QueryProvider>
             <Suspense fallback={null}>
               <NProgressProvider>
@@ -49,10 +44,6 @@ export default function RootLayout({
               </NProgressProvider>
             </Suspense>
           </QueryProvider>
-          <NextSection />
-          <PageIndicator />
-          <ScrollDownIndicator />
-          <SocialMediaIndicator />
         </ThemeProvider>
       </body>
     </html>

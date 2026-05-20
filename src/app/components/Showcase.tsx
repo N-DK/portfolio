@@ -3,46 +3,30 @@
 import WrapperContent from "@/components/WrapperContent";
 import WrapperSection from "../../components/WrapperSection";
 import ShowcaseCarousel from "@/components/ShowcaseCarousel";
+import { useShowcasesQuery } from "@/queries/showcase.query";
 
-const items = [
-  {
-    title: "mRental",
-    des: "Rental car platform...",
-    slug: "mrental",
-    image_url: "https://picsum.photos/200",
-  },
-  {
-    title: "Project 2",
-    des: "Description...",
-    slug: "project-2",
-    image_url: "https://picsum.photos/200",
-  },
-  {
-    title: "Project 3",
-    des: "Description...",
-    slug: "project-3",
-    image_url: "https://picsum.photos/200",
-  },
-  {
-    title: "Project 4",
-    des: "Description...",
-    slug: "project-4",
-    image_url: "https://picsum.photos/200",
-  },
-  {
-    title: "Project 5",
-    des: "Description...",
-    slug: "project-5",
-    image_url: "https://picsum.photos/200",
-  },
-  {
-    title: "Project 6",
-    des: "Description...",
-    slug: "project-6",
-    image_url: "https://picsum.photos/200",
-  },
-];
+type ShowcaseApiItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  coverImage: string;
+  techStack: string[];
+};
+
 export default function Showcase() {
+  const { data, isLoading } = useShowcasesQuery();
+
+  const items =
+    (data as ShowcaseApiItem[] | undefined)?.map((item) => {
+      return {
+        slug: item.slug,
+        title: item.title,
+        des: item.summary,
+        image_url: item.coverImage,
+        techStack: item.techStack,
+      };
+    }) ?? [];
+
   return (
     <WrapperSection className="lg:w-[75%] xl:w-[75%]" id="showcases">
       <WrapperContent
@@ -50,7 +34,7 @@ export default function Showcase() {
         des="These are some highlight projects. Each page discusses the purpose of the project, what was learned, and how I came up with solutions."
       >
         <div className="mt-8">
-          <ShowcaseCarousel items={items} />
+          <ShowcaseCarousel items={isLoading ? [] : items} />
         </div>
       </WrapperContent>
     </WrapperSection>
