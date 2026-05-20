@@ -40,7 +40,7 @@ function NProgressTracker() {
     return () => {
       NProgress.start();
     };
-  }, [pathname, searchParams, setAppLoading]);
+  }, [pathname, setAppLoading]);
 
   return null;
 }
