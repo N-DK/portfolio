@@ -1,27 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useMemo } from "react";
+import { SectionId, useSectionStore } from "@/stores/section.store";
 
 const SECTIONS = ["profile", "showcases", "projects", "contact"];
 
 export default function PageIndicator() {
-  const [activeIndex, setActiveIndex] = useState(-1);
-
-  useEffect(() => {
-    const updateActive = () => {
-      const hash = window.location.hash.replace("#", "");
-      const index = SECTIONS.indexOf(hash);
-      setActiveIndex(index);
-    };
-
-    updateActive();
-    window.addEventListener("hashchange", updateActive);
-    return () => window.removeEventListener("hashchange", updateActive);
-  }, []);
+  const setActiveSection = useSectionStore((s) => s.setActiveSection);
+  const activeSection = useSectionStore((s) => s.activeSection);
+  const activeIndex = useMemo(
+    () => SECTIONS.indexOf(activeSection),
+    [activeSection],
+  );
 
   const handleClick = (section: string) => {
-    window.location.href = `/#${section}`;
+    setActiveSection(section as SectionId);
   };
 
   return (

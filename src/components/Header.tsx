@@ -4,30 +4,23 @@ import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { SectionId, useSectionStore } from "@/stores/section.store";
 
 const TABS = ["Profile", "Showcases", "Projects", "Contact"];
 
 export default function Header() {
   const { resolvedTheme, setTheme } = useTheme();
+  const setActiveSection = useSectionStore((s) => s.setActiveSection);
+  const activeSection = useSectionStore((s) => s.activeSection);
   const [mounted, setMounted] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndex = useMemo(
+    () => TABS.findIndex((t) => t.toLowerCase() === activeSection),
+    [activeSection],
+  );
 
   useEffect(() => {
     setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const updateSection = () => {
-      const hash =
-        window.location.hash.replace("#", "").toLowerCase() || "profile";
-      const index = TABS.findIndex((tab) => tab.toLowerCase() === hash);
-      if (index !== -1) setActiveIndex(index);
-    };
-
-    updateSection();
-    window.addEventListener("hashchange", updateSection);
-    return () => window.removeEventListener("hashchange", updateSection);
   }, []);
 
   const isDark = resolvedTheme === "dark";
@@ -48,13 +41,14 @@ export default function Header() {
         </Link>
 
         <div className="flex items-start gap-8">
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-8 list-none">
             {TABS.map((tab, index) => (
-              <Link
+              <li
                 key={tab}
-                href={`/#${tab.toLowerCase()}`}
-                onClick={() => setActiveIndex(index)}
-                className="relative pb-2 text-sm font-medium tracking-wide transition-colors duration-300 cursor-pointer"
+                onClick={() => {
+                  setActiveSection(tab.toLowerCase() as SectionId);
+                }}
+                className="relative pb-2 text-sm font-medium tracking-wide transition-colors duration-300 cursor-pointer "
                 style={{
                   color:
                     activeIndex === index
@@ -70,7 +64,7 @@ export default function Header() {
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
-              </Link>
+              </li>
             ))}
           </nav>
           {!mounted ? (

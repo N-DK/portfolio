@@ -1,21 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSectionStore } from "@/stores/section.store";
 
 const SECTIONS = ["profile", "showcases", "projects", "contact"];
 
 export default function ScrollDownIndicator() {
-  const [activeHash, setActiveHash] = useState("");
-
-  useEffect(() => {
-    const update = () => setActiveHash(window.location.hash.replace("#", ""));
-    update();
-    window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
-  }, []);
-
-  const isProfile = activeHash === "profile" || activeHash === "";
+  const activeSection = useSectionStore((s) => s.activeSection);
+  const isProfile = activeSection === "profile";
   // Chỉ hiện khi ở profile
   const isVisible = isProfile;
 
@@ -39,7 +31,7 @@ export default function ScrollDownIndicator() {
           </span>
 
           {/* Đường kẻ dọc */}
-          <div className="w-px h-[120px] bg-foreground/40" />
+          <div className="w-px h-30 bg-foreground/40" />
         </motion.div>
       )}
     </AnimatePresence>

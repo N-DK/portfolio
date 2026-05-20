@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, useMotionValue } from "framer-motion";
+import { SectionId, useSectionStore } from "@/stores/section.store";
 
 const SECTIONS = ["profile", "showcases", "projects", "contact"];
 
@@ -14,10 +15,13 @@ export default function FullPageWrapper({
 }: {
   children: React.ReactNode[];
 }) {
+  const activeSection = useSectionStore((s) => s.activeSection);
+  const setActiveSection = useSectionStore((s) => s.setActiveSection);
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const isSnapping = useRef(false);
   const currentIndex = useRef(0);
+  const hasHydrated = useRef(false);
   // motionValue để track scroll position
   const scrollY = useMotionValue(0);
 
@@ -25,26 +29,16 @@ export default function FullPageWrapper({
     const container = containerRef.current;
     if (!container) return;
 
-    const updateHash = (index: number) => {
-      const id = SECTIONS[index];
-      if (id && window.location.hash !== `#${id}`) {
-        // history.replaceState(null, "", `#${id}`);
-        window.location.hash = `#${id}`;
-      }
-    };
-
     const scrollToSection = (index: number) => {
       const target = sectionRefs.current[index];
       if (!target || isSnapping.current) return;
 
       isSnapping.current = true;
       currentIndex.current = index;
-      updateHash(index);
 
       const targetY = index * window.innerHeight;
       const currentY = scrollY.get();
 
-      // Dùng framer-motion animate thay cho scrollIntoView
       animate(currentY, targetY, {
         duration: SNAP_DURATION,
         ease: SNAP_EASE,
@@ -69,7 +63,7 @@ export default function FullPageWrapper({
       );
 
       if (nextIndex !== currentIndex.current) {
-        scrollToSection(nextIndex);
+        setActiveSection(SECTIONS[nextIndex] as SectionId);
       }
     };
 
@@ -88,7 +82,7 @@ export default function FullPageWrapper({
         SECTIONS.length - 1,
       );
       if (nextIndex !== currentIndex.current) {
-        scrollToSection(nextIndex);
+        setActiveSection(SECTIONS[nextIndex] as SectionId);
       }
     };
 
@@ -96,27 +90,15 @@ export default function FullPageWrapper({
       if (isSnapping.current) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
-        scrollToSection(
-          Math.min(currentIndex.current + 1, SECTIONS.length - 1),
-        );
+        const next = Math.min(currentIndex.current + 1, SECTIONS.length - 1);
+        setActiveSection(SECTIONS[next] as SectionId);
       }
       if (e.key === "ArrowUp" || e.key === "PageUp") {
         e.preventDefault();
-        scrollToSection(Math.max(currentIndex.current - 1, 0));
+        const next = Math.max(currentIndex.current - 1, 0);
+        setActiveSection(SECTIONS[next] as SectionId);
       }
     };
-
-    // Khởi tạo scroll position từ hash
-    const initialHash = window.location.hash.replace("#", "");
-    const initialIndex = SECTIONS.indexOf(initialHash);
-    if (initialIndex !== -1) {
-      // Set ngay không animate để tránh flash
-      container.scrollTop = initialIndex * window.innerHeight;
-      scrollY.set(initialIndex * window.innerHeight);
-      currentIndex.current = initialIndex;
-    } else {
-      updateHash(0);
-    }
 
     container.addEventListener("wheel", handleWheel, { passive: false });
     container.addEventListener("touchstart", handleTouchStart, {
@@ -131,10 +113,47 @@ export default function FullPageWrapper({
       container.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [scrollY]);
+  }, [scrollY, setActiveSection]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const index = SECTIONS.indexOf(activeSection);
+    if (index === -1) return;
+
+    if (!hasHydrated.current) {
+      hasHydrated.current = true;
+      container.scrollTop = index * window.innerHeight;
+      scrollY.set(index * window.innerHeight);
+      currentIndex.current = index;
+      return;
+    }
+
+    if (index === currentIndex.current) return;
+    isSnapping.current = true;
+    currentIndex.current = index;
+
+    const targetY = index * window.innerHeight;
+    const currentY = scrollY.get();
+    animate(currentY, targetY, {
+      duration: SNAP_DURATION,
+      ease: SNAP_EASE,
+      onUpdate: (latest) => {
+        scrollY.set(latest);
+        container.scrollTop = latest;
+      },
+      onComplete: () => {
+        isSnapping.current = false;
+      },
+    });
+  }, [activeSection, scrollY]);
 
   return (
-    <div ref={containerRef} className="h-screen">
+    <div
+      ref={containerRef}
+      className="h-screen overflow-y-scroll overscroll-none"
+    >
       {(children as React.ReactNode[]).map((child, i) => (
         <div
           key={i}

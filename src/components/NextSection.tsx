@@ -1,24 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SectionId, useSectionStore } from "@/stores/section.store";
 
 const sections = ["profile", "showcases", "projects", "contact"];
 
 export default function NextSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const updateSection = () => {
-      const hash = window.location.hash.replace("#", "") || "profile";
-      const index = sections.indexOf(hash);
-      if (index !== -1) setCurrentIndex(index);
-    };
-
-    updateSection();
-    window.addEventListener("hashchange", updateSection);
-    return () => window.removeEventListener("hashchange", updateSection);
-  }, []);
+  const setActiveSection = useSectionStore((s) => s.setActiveSection);
+  const activeSection = useSectionStore((s) => s.activeSection);
+  const currentIndex = sections.indexOf(activeSection);
 
   const nextSection =
     currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
@@ -30,8 +21,7 @@ export default function NextSection() {
 
   const handleClick = () => {
     if (!nextSection) return;
-    window.location.hash = `#${nextSection}`;
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    setActiveSection(nextSection as SectionId);
   };
 
   return (
