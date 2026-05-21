@@ -4,7 +4,7 @@ import WrapperContent from "@/components/WrapperContent";
 import WrapperSection from "../../components/WrapperSection";
 import ProjectItem from "@/components/ProjectItem";
 import { useRepoQuery } from "@/queries/repo.query";
-import { GitHubRepo } from "@/services";
+import type { GitHubRepoWithLanguages } from "@/services";
 import Info from "@/components/Info";
 
 function ProjectSkeleton() {
@@ -25,7 +25,7 @@ function ProjectSkeleton() {
 export default function Project() {
   const { data, isLoading } = useRepoQuery();
 
-  const repos: GitHubRepo[] = data?.data || [];
+  const repos: GitHubRepoWithLanguages[] = data?.data || [];
 
   return (
     <WrapperSection className="lg:w-[75%] xl:w-[75%]" id="projects">
@@ -44,7 +44,7 @@ export default function Project() {
                   key={repo.id}
                   title={repo.name}
                   des={repo.description || ""}
-                  programmingLanguage={repo.language || "Unknown"}
+                  languages={repo.languages}
                   star={repo.stargazers_count || 0}
                   folk={repo.forks_count || 0}
                   index={index}

@@ -4,24 +4,30 @@ import Link from "next/link";
 import { FaGithub, FaLaptopCode, FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
 import languageColors from "@/constants/languageColors";
+import type { GitHubLanguages } from "@/services";
 
 type ProjectItemProps = {
   title: string;
   des: string;
-  programmingLanguage: string;
+  languages: GitHubLanguages;
   star: number;
   folk: number;
-  index?: number; // để stagger delay
+  index?: number;
 };
 
 export default function ProjectItem({
   title,
   des,
-  programmingLanguage,
+  languages,
   star,
   folk,
   index = 0,
 }: ProjectItemProps) {
+  const langEntries = Object.entries(languages).filter(
+    ([, bytes]) => bytes > 0,
+  );
+  const totalBytes = langEntries.reduce((total, [, bytes]) => total + bytes, 0);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -43,27 +49,64 @@ export default function ProjectItem({
           {title}
         </Link>
       </div>
+
       <p className="mt-2.5 text-[.8rem] leading-normal font-light text-light">
         {des}
       </p>
-      <div className="flex items-center gap-6 mt-7.5 text-[.7rem]">
-        <div className="flex items-center gap-2">
-          <span
-            className="w-2 h-2 rounded-full"
-            style={{
-              backgroundColor: languageColors[programmingLanguage] ?? "#6b7280",
-            }}
-          />
-          {programmingLanguage}
+
+      {/* Language bar — chỉ render khi có data */}
+      {langEntries.length > 0 && (
+        <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full gap-0.5">
+          {langEntries.map(([lang, bytes]) => {
+            const pct = totalBytes > 0 ? (bytes / totalBytes) * 100 : 0;
+            return (
+              <div
+                key={lang}
+                title={`${lang}: ${pct.toFixed(1)}%`}
+                className="h-full transition-all duration-300"
+                style={{
+                  width: `${pct}%`,
+                  backgroundColor: languageColors[lang] ?? "#6b7280",
+                }}
+              />
+            );
+          })}
         </div>
-        <span className="flex items-center gap-1">
-          <FaStar />
-          {star}
-        </span>
-        <span className="flex items-center gap-1">
-          <FaGithub />
-          {folk}
-        </span>
+      )}
+
+      {/* Language legend + stats */}
+      <div className="flex items-center justify-between mt-3">
+        {/* Legend: mỗi ngôn ngữ 1 dot + tên + % */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {langEntries.map(([lang, bytes]) => {
+            const pct = totalBytes > 0 ? (bytes / totalBytes) * 100 : 0;
+            return (
+              <div
+                key={lang}
+                className="flex items-center gap-1 text-[.7rem] text-light"
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: languageColors[lang] ?? "#6b7280" }}
+                />
+                <span>{lang}</span>
+                <span className="text-muted-foreground">{pct.toFixed(1)}%</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Star + Fork */}
+        <div className="flex items-center gap-3 text-[.7rem] text-light shrink-0">
+          <span className="flex items-center gap-1">
+            <FaStar />
+            {star}
+          </span>
+          <span className="flex items-center gap-1">
+            <FaGithub />
+            {folk}
+          </span>
+        </div>
       </div>
     </motion.div>
   );

@@ -147,6 +147,12 @@ export interface GitHubRepo {
   default_branch: string;
 }
 
+export type GitHubLanguages = Record<string, number>;
+
+export type GitHubRepoWithLanguages = GitHubRepo & {
+  languages: GitHubLanguages;
+};
+
 // SHOWCASE
 
 export type ShowcaseLinks = {

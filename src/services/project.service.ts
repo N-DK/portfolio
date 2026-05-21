@@ -1,9 +1,10 @@
 import { request } from "@/lib";
-import { GitHubRepo, GitHubUserInfo } from "./type";
+import { GitHubLanguages, GitHubRepo, GitHubUserInfo } from "./type";
 
 const PROJECT_API = {
   INFO: "/users/N-DK",
   REPOSITORIES: "/users/N-DK/repos",
+  REPO_DETAIL: "/repos/N-DK",
 };
 
 const getInfo = async () => {
@@ -35,9 +36,24 @@ const getRepositories = async ({
   });
 };
 
+const getLanguage = async (repoName: string) => {
+  return request<GitHubLanguages>(
+    `${PROJECT_API.REPO_DETAIL}/${encodeURIComponent(repoName)}/languages`,
+    null,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${process.env.NEXT_PUBLIC_GITHUB_TOKEN}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    },
+  );
+};
+
 const projectServices = {
   getInfo,
   getRepositories,
+  getLanguage,
 };
 
 export default projectServices;
