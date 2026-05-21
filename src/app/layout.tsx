@@ -5,6 +5,7 @@ import { Roboto_Slab, Montserrat } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 const robotoSlab = Roboto_Slab({
   subsets: ["latin"],
   weight: ["400", "600"],
@@ -43,6 +44,7 @@ export default function RootLayout({
               </NProgressProvider>
             </Suspense>
           </QueryProvider>
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
