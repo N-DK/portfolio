@@ -5,14 +5,18 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 
 const SOCIALS = [
-  { label: "Git", aria: "Github", href: "https://github.com/auspham" },
+  { label: "Git", aria: "Github", href: "https://github.com/N-DK" },
   {
     label: "In",
     aria: "LinkedIn",
-    href: "https://www.linkedin.com/in/pnt263/",
+    href: "https://www.linkedin.com/in/%C4%91%C4%83ng-khoa-ng%C3%B4-338237308/",
   },
-  { label: "Tw", aria: "Twitter", href: "https://twitter.com/thang_pham263" },
-  { label: "Mail", aria: "Email", href: "mailto:hello@auspham.dev" },
+  { label: "Tw", aria: "Twitter", href: "https://github.com/N-DK" },
+  {
+    label: "Mail",
+    aria: "Email",
+    href: "mailto:ngodangkhoawork271103@gmail.com",
+  },
 ];
 
 export default function SocialMediaIndicator() {

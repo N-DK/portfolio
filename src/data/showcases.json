@@ -1,63 +1,130 @@
 [
   {
-    "slug": "mrental",
-    "title": "mRental",
-    "summary": "Rental car platform.",
-    "coverImage": "https://picsum.photos/1200/675?random=11",
-    "techStack": ["Next.js", "TypeScript", "TailwindCSS"],
+    "slug": "movie-web",
+    "title": "Movfix",
+    "summary": "A responsive movie discovery web app for browsing movies, TV shows, cast details, reviews, recommendations, and trailers.",
+    "coverImage": "/image/showcase/movie/movie-web.png",
+    "techStack": [
+      "React.js",
+      "JavaScript",
+      "React Router DOM",
+      "SCSS Modules",
+      "Bootstrap",
+      "TMDB API",
+      "React Slick",
+      "Firebase Analytics",
+      "FontAwesome"
+    ],
     "links": {
-      "demo": "https://example.com",
-      "repo": "https://github.com/example/mrental"
+      "demo": "https://movfix.khoango.cloud/",
+      "repo": "https://github.com/N-DK/movie-web"
     },
     "intro": [
-      "This is a highlight project where I focused on building a clean booking flow with consistent UI.",
-      "The goal was to keep the experience fast and predictable across devices."
+      "Built a responsive movie discovery web app using React.js and the TMDB API, allowing users to browse movies and TV shows, search content, view ratings, cast information, reviews, recommendations, and watch trailers directly inside the app."
     ],
-    "quote": {
-      "text": "With the given tech stack, I want a fully functional product with CI/CD and Cloud in 10 weeks.",
-      "author": "Client / Mentor"
-    },
+    "quote": null,
     "sections": [
       {
         "title": "Purpose of the project",
         "paragraphs": [
-          "Build an end-to-end rental experience that users can understand quickly.",
-          "Practice planning, execution, and shipping with a consistent theme."
+          "I built this project because I enjoy watching movies and wanted to create a movie website with my own style and viewing experience.",
+          "The goal was to make a web app where users can discover movies, check ratings and reviews, watch trailers, and browse related content through an interface that I could customize based on my personal taste."
         ],
-        "images": ["https://picsum.photos/1200/675?random=12"]
+        "images": ["/image/showcase/movie/movie-web-1.png"]
       },
       {
         "title": "The Process",
         "paragraphs": [
-          "Prototype the UI, define the data model, then implement reusable components.",
-          "Ship in small iterations and continuously improve UX and performance."
+          "The project started in July 2023. At first, I worked on it with a friend, but my friend mainly created the GitHub repository while I implemented most of the application.",
+          "This was my first real project after learning React.js, so it was a big challenge. I had to learn how to structure pages, manage routes, fetch data from an external API, and break the UI into reusable components.",
+          "I built pages for home, movie listing, TV shows, search results, genre filtering, movie detail, person detail, contact, and pricing. The app uses React Router for navigation and the TMDB API to load movie data dynamically."
         ],
         "images": [
-          "https://picsum.photos/1200/675?random=13",
-          "https://picsum.photos/1200/675?random=14"
+          "/image/showcase/movie/movie-web-2.png",
+          "/image/showcase/movie/movie-web-3.png"
         ]
       },
       {
         "title": "Lesson learned",
         "paragraphs": [
-          "Theme consistency makes pages feel like one product.",
-          "Clear data shape simplifies rendering and future updates."
+          "Learned how to build a complete React.js single-page application with multiple public routes using React Router DOM.",
+          "Practiced fetching and rendering real data from the TMDB API, including movies, TV shows, genres, cast, recommendations, videos, and reviews.",
+          "Built reusable UI components such as.",
+          "Implemented dynamic detail pages using URL params, allowing the same detail page to support both movies and TV shows.",
+          "Used SCSS Modules with classNames/bind to organize component-level styling and avoid class name conflicts.",
+          "Added interactive UI features such as pagination, load more, responsive sliders with React Slick, YouTube trailer modal playback, rating stars, loading states, and responsive layouts.",
+          "Learned the importance of consistent UI structure, data formatting, and separating pages/components to make the project easier to maintain."
         ]
       }
     ]
   },
   {
-    "slug": "mLogistics",
-    "title": "mLogistics",
-    "summary": "Description...",
-    "description": "A sample showcase item stored in the local `data/` folder.",
-    "coverImage": "https://picsum.photos/1200/675?random=21",
-    "images": ["https://picsum.photos/1200/675?random=22"],
-    "techStack": ["React", "TypeScript"],
-    "highlights": ["Example highlight 1", "Example highlight 2"],
+    "slug": "solfive-app",
+    "title": "Solfive",
+    "summary": "A personal music streaming web app for browsing, searching, playing, liking, downloading songs, and viewing synchronized lyrics.",
+    "description": "A React.js music web application built with a custom backend API, featuring playlist browsing, artist pages, music playback, lyrics, search, Google login, and a custom player UI.",
+    "coverImage": "/image/showcase/music/image.png",
+    "images": ["/image/showcase/music/image.png"],
+    "techStack": [
+      "React.js",
+      "React Router DOM",
+      "TailwindCSS",
+      "Axios",
+      "Context API",
+      "React Slick",
+      "Google OAuth"
+    ],
+    "highlights": [
+      "Built a custom music player with play, pause, next, previous, shuffle, repeat, volume control, and progress tracking.",
+      "Integrated a custom backend API to fetch home data, playlists, artists, songs, audio sources, lyrics, search results, and user information.",
+      "Implemented synchronized lyrics that update based on the current audio playback time.",
+      "Created draggable playlist ordering using drag and drop.",
+      "Added Google login and favorite song functionality.",
+      "Supported song download as MP3 using Axios blob response and File Saver.",
+      "Used React Router DOM to build pages for Home, Playlist, Artist, Library, Search, and Player.",
+      "Organized global music state with Context API and useReducer."
+    ],
     "links": {
-      "demo": "https://example.com",
-      "repo": "https://github.com/example/project-2"
-    }
+      "demo": "https://solfive.khoango.cloud/",
+      "repo": "https://github.com/N-DK/solfive-app-clone.git"
+    },
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "I built Solfive because I wanted to create my own music listening website instead of relying on existing music platforms.",
+          "The goal was to build a personal music web app where I could customize the interface, browsing experience, player layout, playlist behavior, and overall user experience based on my own preferences."
+        ],
+        "images": [
+          "/image/showcase/music/image_1.png",
+          "/image/showcase/music/image_2.png"
+        ]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "The project started in June 2024. I used a backend API provided by a friend to handle music data, audio sources, playlists, artists, lyrics, search, and user-related features.",
+          "I built the frontend with React.js, creating multiple pages.",
+          "A major part of the process was building the music player experience, including audio playback, playlist navigation, synchronized lyrics, shuffle, repeat, volume control, song download, and drag-and-drop playlist ordering."
+        ],
+        "images": [
+          "/image/showcase/music/image_3.png",
+          "/image/showcase/music/image_4.png"
+        ]
+      },
+      {
+        "title": "Lesson learned",
+        "paragraphs": [
+          "Learned how to build a complete music streaming interface with React.js and React Router DOM.",
+          "Practiced managing global audio state using Context API and useReducer, including current song, current audio, playlist, and playing status.",
+          "Improved API integration skills using Axios with separate service files for home, playlist, artist, song, search, and user APIs.",
+          "Learned how to work with the HTML Audio object to control playback, volume, progress, repeat, shuffle, and next/previous song behavior.",
+          "Built synchronized lyrics by listening to audio timeupdate events and matching the current time with lyric timestamps.",
+          "Implemented drag-and-drop playlist reordering with @hello-pangea/dnd.",
+          "Added Google OAuth login, favorite songs, and authenticated API requests using tokens from localStorage.",
+          "Improved UI structure by splitting the app into reusable components such as."
+        ]
+      }
+    ]
   }
 ]
