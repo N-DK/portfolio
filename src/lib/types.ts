@@ -1,6 +1,6 @@
 import { CancelToken, AxiosRequestConfig } from "axios";
 
-export interface IBaseResponse<T = any> {
+export interface IBaseResponse<T = unknown> {
   data: T | null;
   status: number;
   success: boolean;
@@ -14,7 +14,7 @@ export interface IMSRequestOptions {
 
 type methodType = "GET" | "PUT" | "POST" | "DELETE" | "PATCH";
 export interface IAxiosRequestConfig extends Omit<
-  AxiosRequestConfig<any>,
+  AxiosRequestConfig<unknown>,
   "headers"
 > {
   method?: methodType;

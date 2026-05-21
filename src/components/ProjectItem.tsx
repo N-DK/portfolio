@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FaGithub, FaLaptopCode, FaStar } from "react-icons/fa";
+import { FaCodeBranch, FaLaptopCode, FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
 import languageColors from "@/constants/languageColors";
 import type { GitHubLanguages } from "@/services";
@@ -11,7 +11,7 @@ type ProjectItemProps = {
   des: string;
   languages: GitHubLanguages;
   star: number;
-  folk: number;
+  fork: number;
   index?: number;
 };
 
@@ -20,7 +20,7 @@ export default function ProjectItem({
   des,
   languages,
   star,
-  folk,
+  fork,
   index = 0,
 }: ProjectItemProps) {
   const langEntries = Object.entries(languages).filter(
@@ -103,8 +103,8 @@ export default function ProjectItem({
             {star}
           </span>
           <span className="flex items-center gap-1">
-            <FaGithub />
-            {folk}
+            <FaCodeBranch />
+            {fork}
           </span>
         </div>
       </div>

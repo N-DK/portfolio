@@ -1,5 +1,8 @@
 import axios from "axios";
 
+const API_BASE_URL =
+  process.env.GITHUB_API_URL ?? "https://api.github.com";
+
 const paramsSerializer = (params: Record<string, unknown>) => {
   const parts: string[] = [];
   for (const [key, value] of Object.entries(params)) {
@@ -14,13 +17,13 @@ const paramsSerializer = (params: Record<string, unknown>) => {
 };
 
 export const AxiosInstance = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api/`,
+  baseURL: `${API_BASE_URL}/api/`,
   timeout: 60 * 1000,
   paramsSerializer,
 });
 
 export const PublicAxiosInstance = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/`,
+  baseURL: `${API_BASE_URL}/`,
   timeout: 60 * 1000,
   paramsSerializer,
 });

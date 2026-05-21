@@ -20,14 +20,14 @@ export interface GitHubUserInfo {
   type: string;
   user_view_type: string;
   site_admin: boolean;
-  name: string;
-  company: string;
+  name: string | null;
+  company: string | null;
   blog: string;
-  location: string;
+  location: string | null;
   email: string | null;
-  hireable: string | null;
-  bio: string;
-  twitter_username: string;
+  hireable: boolean | null;
+  bio: string | null;
+  twitter_username: string | null;
   public_repos: number;
   public_gists: number;
   followers: number;
@@ -123,7 +123,7 @@ export interface GitHubRepo {
   has_pages: boolean;
   has_discussions: boolean;
   forks_count: number;
-  mirror_url: null;
+  mirror_url: string | null;
   archived: boolean;
   disabled: boolean;
   open_issues_count: number;
@@ -133,7 +133,7 @@ export interface GitHubRepo {
     spdx_id: string;
     url: string;
     node_id: string;
-  };
+  } | null;
   allow_forking: boolean;
   is_template: boolean;
   web_commit_signoff_required: boolean;
@@ -182,10 +182,7 @@ export interface Showcase {
   }>;
 }
 
-export interface ShowcaseListItem {
-  slug: string;
-  title: string;
-  summary: string;
-  coverImage: string;
-  techStack: string[];
-}
+export type ShowcaseListItem = Pick<
+  Showcase,
+  "slug" | "title" | "summary" | "coverImage" | "techStack"
+>;

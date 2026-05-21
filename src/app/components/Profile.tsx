@@ -61,8 +61,8 @@ export default function Profile() {
           <motion.div variants={itemVariants} className="flex flex-col gap-3">
             <p className="text-base leading-relaxed max-w-md text-justify text-muted-foreground">
               Hi there! I create web apps and enjoy learning new tech. This site
-              is where I share and grow as a developer. It's a space for me to
-              reflect on my experiences and document what I've learned.
+              is where I share and grow as a developer. It&apos;s a space for me
+              to reflect on my experiences and document what I&apos;ve learned.
             </p>
             <p className="text-base leading-relaxed max-w-md text-muted-foreground">
               With a detail oriented-focus, I enjoy creating simple but
@@ -102,6 +102,7 @@ export default function Profile() {
                 src="/ava.jpg"
                 alt="Khoa Ngo"
                 fill
+                sizes="(min-width: 768px) 42vw, 84vw"
                 className="object-cover absolute top-0 left-0 w-full h-full"
                 style={{
                   objectPosition: "center center",

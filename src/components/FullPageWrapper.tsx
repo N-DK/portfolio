@@ -32,29 +32,7 @@ export default function FullPageWrapper({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-
-    const scrollToSection = (index: number) => {
-      const target = sectionRefs.current[index];
-      if (!target || isSnapping.current) return;
-
-      isSnapping.current = true;
-      currentIndex.current = index;
-
-      const targetY = index * window.innerHeight;
-      const currentY = scrollY.get();
-
-      animate(currentY, targetY, {
-        duration: SNAP_DURATION,
-        ease: SNAP_EASE,
-        onUpdate: (latest) => {
-          scrollY.set(latest);
-          container.scrollTop = latest;
-        },
-        onComplete: () => {
-          isSnapping.current = false;
-        },
-      });
-    };
+    if (isMobile) return;
 
     const handleWheel = (e: WheelEvent) => {
       if (isMobile) return;
@@ -128,6 +106,17 @@ export default function FullPageWrapper({
     const index = SECTIONS.indexOf(activeSection);
     if (index === -1) return;
 
+    if (isMobile) {
+      const target = sectionRefs.current[index];
+      target?.scrollIntoView({
+        behavior: hasHydrated.current ? "smooth" : "auto",
+        block: "start",
+      });
+      hasHydrated.current = true;
+      currentIndex.current = index;
+      return;
+    }
+
     if (!hasHydrated.current) {
       hasHydrated.current = true;
       container.scrollTop = index * window.innerHeight;
@@ -153,7 +142,7 @@ export default function FullPageWrapper({
         isSnapping.current = false;
       },
     });
-  }, [activeSection, scrollY]);
+  }, [activeSection, scrollY, isMobile]);
 
   return (
     <div

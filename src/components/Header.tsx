@@ -4,28 +4,32 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { SectionId, useSectionStore } from "@/stores/section.store";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { BREAKPOINTS } from "@/constants/breakpoints";
 
 const TABS = ["Profile", "Showcases", "Projects", "Contact"];
 
+const subscribeMounted = () => () => {};
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
+
 export default function Header() {
   const { resolvedTheme, setTheme } = useTheme();
   const isMobile = useMediaQuery(BREAKPOINTS.isMobile);
   const setActiveSection = useSectionStore((s) => s.setActiveSection);
   const activeSection = useSectionStore((s) => s.activeSection);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeMounted,
+    getMountedSnapshot,
+    getServerMountedSnapshot,
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeIndex = useMemo(
     () => TABS.findIndex((t) => t.toLowerCase() === activeSection),
     [activeSection],
   );
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const isDark = resolvedTheme === "dark";
 

@@ -3,7 +3,6 @@ import QueryProvider from "@/provider/QueryProvider";
 import type { Metadata } from "next";
 import { Roboto_Slab, Montserrat } from "next/font/google";
 import { Suspense } from "react";
-// @ts-ignore: side-effect import for global CSS
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 const robotoSlab = Roboto_Slab({

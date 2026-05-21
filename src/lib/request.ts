@@ -1,7 +1,9 @@
 import { parseJSON } from "./index";
 import { PublicAxiosInstance } from "./axios-instance";
 import { IMSRequestOptions, IAxiosRequestConfig, IBaseResponse } from "./types";
-import { AxiosResponse } from "axios";
+import { AxiosResponse, isAxiosError } from "axios";
+
+type RequestParameter = Record<string, unknown> | null | undefined;
 
 /**
  *
@@ -13,9 +15,9 @@ import { AxiosResponse } from "axios";
  * @returns
  */
 // let timeCalled = 0;
-export async function request<T = any>(
+export async function request<T = unknown>(
   url: string,
-  parameter: any,
+  parameter: RequestParameter,
   options: IAxiosRequestConfig = {},
   msOptions: IMSRequestOptions = {},
 ): Promise<IBaseResponse<T>> {
@@ -41,11 +43,12 @@ export async function request<T = any>(
 
   return new Promise((resolve) => {
     PublicAxiosInstance.request(configOptions).then(
-      (response: AxiosResponse) => {
-        resolve(parseJSON(response));
+      (response: AxiosResponse<T>) => {
+        resolve(parseJSON<T>(response));
       },
-      (error: any) => {
-        resolve(parseJSON(error.response || {}));
+      (error: unknown) => {
+        const response = isAxiosError<T>(error) ? error.response : undefined;
+        resolve(parseJSON<T>(response || {}));
       },
     );
   });

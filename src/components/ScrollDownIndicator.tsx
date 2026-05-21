@@ -3,8 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useSectionStore } from "@/stores/section.store";
 
-const SECTIONS = ["profile", "showcases", "projects", "contact"];
-
 export default function ScrollDownIndicator() {
   const activeSection = useSectionStore((s) => s.activeSection);
   const isProfile = activeSection === "profile";

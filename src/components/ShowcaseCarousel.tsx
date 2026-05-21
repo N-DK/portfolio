@@ -33,20 +33,27 @@ export default function ShowcaseCarousel({
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
-    setCanScrollNext(emblaApi.canScrollNext());
   }, [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
-    setScrollSnaps(emblaApi.scrollSnapList());
-    onSelect();
+    const updateSnaps = () => {
+      setScrollSnaps(emblaApi.scrollSnapList());
+      onSelect();
+    };
+
+    queueMicrotask(updateSnaps);
     emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
+    emblaApi.on("reInit", updateSnaps);
+
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", updateSnaps);
+    };
   }, [emblaApi, onSelect]);
 
   const scrollTo = useCallback(
@@ -80,16 +87,6 @@ export default function ShowcaseCarousel({
             }`}
           />
         ))}
-
-        {/* {canScrollNext && (
-          <button
-            onClick={() => emblaApi?.scrollNext()}
-            aria-label="Next"
-            className="absolute top-[28%] right-4 w-8 h-8 flex items-center justify-center border border-muted-foreground/30 rounded-full text-foreground hover:bg-muted-foreground/10 transition-all"
-          >
-            ›
-          </button>
-        )} */}
       </div>
     </div>
   );

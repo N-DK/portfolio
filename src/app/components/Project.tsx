@@ -46,7 +46,7 @@ export default function Project() {
                   des={repo.description || ""}
                   languages={repo.languages}
                   star={repo.stargazers_count || 0}
-                  folk={repo.forks_count || 0}
+                  fork={repo.forks_count || 0}
                   index={index}
                 />
               ))}

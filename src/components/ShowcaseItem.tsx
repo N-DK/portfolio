@@ -46,6 +46,7 @@ export default function ShowcaseItem({
                 src={image_url}
                 alt={title}
                 fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover object-center"
               />
             </motion.div>
@@ -53,7 +54,7 @@ export default function ShowcaseItem({
 
           {/* Overlay + tags — hiện khi hover */}
           <motion.div
-            className="absolute top-0 w-full h-full rounded-md overflow-hidden flex justify-center items-center bg-[#0000004d]"
+            className="pointer-events-none absolute top-0 w-full h-full rounded-md overflow-hidden flex justify-center items-center bg-[#0000004d]"
             variants={{
               rest: { opacity: 0 },
               hover: { opacity: 1 },

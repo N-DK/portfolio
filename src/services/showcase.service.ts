@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { Showcase, ShowcaseListItem } from "./type";
+import type { Showcase, ShowcaseListItem } from "./type";
 
 type ShowcaseDataFile = Showcase[];
 
-const DATA_FILE_PATH = path.join("src", "data", "showcases.json");
+const DATA_FILE_PATH = path.join(process.cwd(), "src", "data", "showcases.json");
 
 async function readShowcasesFile(): Promise<ShowcaseDataFile> {
   const raw = await readFile(DATA_FILE_PATH, "utf8");

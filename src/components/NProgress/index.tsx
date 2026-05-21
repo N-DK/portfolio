@@ -3,7 +3,6 @@
 import { useAppStore } from "@/stores/app.store";
 import { usePathname, useSearchParams } from "next/navigation";
 import NProgress from "nprogress";
-// @ts-ignore: side-effect import for global CSS
 import "nprogress/nprogress.css";
 import { Suspense, useEffect, useRef } from "react";
 
@@ -14,6 +13,7 @@ NProgress.configure({
 function NProgressTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const search = searchParams.toString();
   const initialLoad = useRef(true);
 
   const appLoading = useAppStore((state) => state.app_loading);
@@ -40,7 +40,7 @@ function NProgressTracker() {
     return () => {
       NProgress.start();
     };
-  }, [pathname, setAppLoading]);
+  }, [pathname, search, setAppLoading]);
 
   return null;
 }

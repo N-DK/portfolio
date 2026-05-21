@@ -2,7 +2,7 @@
 
 import { BREAKPOINTS } from "@/constants/breakpoints";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { GitHubUserInfo } from "@/services";
+import type { GitHubUserInfo } from "@/services";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -11,22 +11,31 @@ export default function Info() {
   const isMobile = useMediaQuery(BREAKPOINTS.isMobile);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchInfo = async () => {
       try {
         const res = await fetch("/api/project/info", {
-          next: { revalidate: 60 },
+          signal: controller.signal,
         });
         if (res.ok) {
-          const { data }: { data: GitHubUserInfo } = await res.json();
+          const { data }: { data: GitHubUserInfo | null } = await res.json();
 
-          setInfo(data);
+          setInfo(data ?? null);
         }
       } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
         console.error(error);
       }
     };
 
     fetchInfo();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return (
@@ -37,6 +46,7 @@ export default function Info() {
             src={info?.avatar_url || "/ava.jpg"}
             alt="Avatar"
             fill
+            sizes="50px"
             className="object-cover"
             style={{ objectPosition: "center center" }}
           />

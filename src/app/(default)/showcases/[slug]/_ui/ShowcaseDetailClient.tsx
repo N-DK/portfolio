@@ -15,14 +15,6 @@ const fadeUp: Variants = {
   }),
 };
 
-const fadeIn: Variants = {
-  hidden: { opacity: 0 },
-  show: (delay = 0) => ({
-    opacity: 1,
-    transition: { duration: 0.5, ease: "easeOut", delay },
-  }),
-};
-
 const staggerContainer: Variants = {
   hidden: {},
   show: {
@@ -190,6 +182,7 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
               src={showcase.coverImage}
               alt={showcase.title}
               fill
+              sizes="(min-width: 920px) 920px, 100vw"
               className="object-cover object-center"
               priority
             />
@@ -251,6 +244,7 @@ export default function ShowcaseDetailClient({ slug }: { slug: string }) {
                         src={src}
                         alt={showcase.title}
                         fill
+                        sizes="(min-width: 640px) 50vw, 100vw"
                         className="object-cover object-center"
                       />
                     </motion.div>

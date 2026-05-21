@@ -4,9 +4,11 @@ import { projectServices } from "@/services";
 import type { GitHubRepo, GitHubRepoWithLanguages } from "@/services";
 import { NextRequest } from "next/server";
 
-const REVALIDATE_SECONDS = 60 * 10;
+const REVALIDATE_SECONDS = 600;
+const SORT_OPTIONS = ["created", "updated", "pushed", "full_name"] as const;
+type SortOption = (typeof SORT_OPTIONS)[number];
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 600;
 
 function orderSelectedRepos(repos: GitHubRepo[]) {
   const repoByName = new Map(repos.map((repo) => [repo.name, repo]));
@@ -16,16 +18,28 @@ function orderSelectedRepos(repos: GitHubRepo[]) {
   );
 }
 
+function isSortOption(value: string | null): value is SortOption {
+  return SORT_OPTIONS.some((option) => option === value);
+}
+
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const sort = searchParams.get("sort") || "created";
-  const per_page = Number(searchParams.get("per_page") || 100);
+  const sortParam = searchParams.get("sort");
+  const sort = isSortOption(sortParam) ? sortParam : "created";
+  const requestedPerPage = Number(searchParams.get("per_page") || 100);
+  const per_page = Number.isFinite(requestedPerPage)
+    ? Math.min(Math.max(requestedPerPage, 1), 100)
+    : 100;
 
   return apiHandler(
     async () => {
       const result = await projectServices.getRepositories({ sort, per_page });
+      if (!result.success || !Array.isArray(result.data)) {
+        return result;
+      }
+
       const selectedRepos = orderSelectedRepos(
-        result.data?.filter((repo) => isSelectedRepo(repo.name)) ?? [],
+        result.data.filter((repo) => isSelectedRepo(repo.name)),
       );
 
       const data: GitHubRepoWithLanguages[] = await Promise.all(

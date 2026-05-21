@@ -42,7 +42,7 @@ export function useShowcasePager(slug: string) {
   const showcasesQuery = useShowcasesQuery(true);
   const showcaseQuery = useShowcaseDetailQuery(slug, true);
 
-  const list = showcasesQuery.data ?? [];
+  const list = useMemo(() => showcasesQuery.data ?? [], [showcasesQuery.data]);
 
   const index = useMemo(
     () => list.findIndex((i) => i.slug === slug),

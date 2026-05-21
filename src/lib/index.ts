@@ -11,15 +11,17 @@ export * from "./types";
  *
  * @return {object}          The parsed JSON from the request
  */
-export function parseJSON(
-  response: AxiosResponse<any, any>,
-): IBaseResponse<any> {
-  const { data, status, statusText } = response;
+export function parseJSON<T = unknown>(
+  response: Partial<AxiosResponse<T>>,
+): IBaseResponse<T> {
+  const { data = null, status = 500, statusText = "" } = response;
 
-  // if (typeof data === "object") {
-  //   return data;
-  // }
-  return { data: data, status: status, success: true, message: statusText };
+  return {
+    data,
+    status,
+    success: status >= 200 && status < 300,
+    message: statusText,
+  };
 }
 
 /**

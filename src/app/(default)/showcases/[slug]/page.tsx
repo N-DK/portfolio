@@ -10,10 +10,11 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const finalTitle = capitalize(extractTitleFromSlug(slug));
+  const extracted = extractTitleFromSlug(slug);
+  const finalTitle = capitalize(extracted || slug);
 
   return {
-    title: finalTitle,
+    title: `${finalTitle} | Khoa Ngo.`,
     description: `Showcase of ${finalTitle} - a project that demonstrates the capabilities of our platform and serves as an example for developers. Explore the features and functionalities of ${finalTitle} through this showcase.`,
   };
 }

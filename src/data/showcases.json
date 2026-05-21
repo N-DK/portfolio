@@ -47,8 +47,8 @@
     ]
   },
   {
-    "slug": "project-2",
-    "title": "Project 2",
+    "slug": "mLogistics",
+    "title": "mLogistics",
     "summary": "Description...",
     "description": "A sample showcase item stored in the local `data/` folder.",
     "coverImage": "https://picsum.photos/1200/675?random=21",
