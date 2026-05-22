@@ -11,7 +11,7 @@ export const socialLinks = [
   "https://www.linkedin.com/in/%C4%91%C4%83ng-khoa-ng%C3%B4-338237308/",
 ];
 
-const fallbackSiteUrl = "https://khoango.cloud";
+const fallbackSiteUrl = "https://portfolio.khoango.cloud";
 
 function isLocalSiteUrl(siteUrl: string) {
   try {
