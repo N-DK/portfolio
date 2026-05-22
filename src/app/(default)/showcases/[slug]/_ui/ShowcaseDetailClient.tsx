@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ShowcaseNav from "@/components/ShowcaseNav";
-import { useShowcasePager } from "@/queries/showcase.query";
+import type { Showcase, ShowcaseListItem } from "@/services";
 import { motion, type Variants } from "framer-motion";
 
 const fadeUp: Variants = {
@@ -45,11 +45,15 @@ const mediaReveal: Variants = {
   },
 };
 
-export default function ShowcaseDetailClient({ slug }: { slug: string }) {
-  const { showcase, prev, next } = useShowcasePager(slug);
-
-  if (!showcase) return null;
-
+export default function ShowcaseDetailClient({
+  showcase,
+  prev,
+  next,
+}: {
+  showcase: Showcase;
+  prev: ShowcaseListItem | null;
+  next: ShowcaseListItem | null;
+}) {
   return (
     <main>
       <div className="mx-auto w-full max-w-230 px-5 pt-10 pb-20">
