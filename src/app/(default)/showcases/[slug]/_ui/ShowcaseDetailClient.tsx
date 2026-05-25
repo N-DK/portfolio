@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ShowcaseNav from "@/components/ShowcaseNav";
 import type { Showcase, ShowcaseListItem } from "@/services";
-import { motion, type Variants } from "framer-motion";
+import { X } from "lucide-react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -54,6 +56,34 @@ export default function ShowcaseDetailClient({
   prev: ShowcaseListItem | null;
   next: ShowcaseListItem | null;
 }) {
+  const [zoomedImage, setZoomedImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!zoomedImage) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setZoomedImage(null);
+      }
+    };
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [zoomedImage]);
+
+  const openZoomedImage = (src: string, alt: string) => {
+    setZoomedImage({ src, alt });
+  };
+
   return (
     <main>
       <div className="mx-auto w-full max-w-230 px-5 pt-10 pb-20">
@@ -184,8 +214,10 @@ export default function ShowcaseDetailClient({
           </motion.div>
 
           {/* Cover image — scale up từ nhỏ hơn */}
-          <motion.div
-            className="mt-12 relative w-full aspect-video rounded-md overflow-hidden bg-shade"
+          <motion.button
+            type="button"
+            aria-label={`Zoom ${showcase.title}`}
+            className="mt-12 relative block w-full aspect-video appearance-none overflow-hidden rounded-md border-0 bg-shade p-0 cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{
@@ -193,18 +225,19 @@ export default function ShowcaseDetailClient({
               ease: [0.25, 0.1, 0.25, 1],
               delay: 0.15,
             }}
+            onClick={() => openZoomedImage(showcase.coverImage, showcase.title)}
           >
             <Image
               src={showcase.coverImage}
               alt={showcase.title}
               fill
               sizes="(min-width: 920px) 920px, 100vw"
-              className="object-cover object-center"
+              className="object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
               priority
             />
-          </motion.div>
+          </motion.button>
 
-          {/* Sections — dùng whileInView để trigger khi scroll đến */}
+          {/* Sections — dùng whileInView để trigger khikill -9 411729 scroll đến */}
           {showcase.sections?.map((section, index) => {
             const sectionImages = section.images ?? [];
             const hasImages = sectionImages.length > 0;
@@ -237,7 +270,7 @@ export default function ShowcaseDetailClient({
 
                 <motion.div
                   variants={staggerContainer}
-                  className={`${copyPosition} max-w-[31rem] ${!hasImages ? "lg:max-w-[48rem]" : ""}`}
+                  className={`${copyPosition} max-w-124 ${!hasImages ? "lg:max-w-3xl" : ""}`}
                 >
                   <motion.h2
                     variants={staggerItem}
@@ -265,25 +298,33 @@ export default function ShowcaseDetailClient({
                     variants={staggerContainer}
                   >
                     {sectionImages.map((src, imageIndex) => (
-                      <motion.div
+                      <motion.button
                         key={src}
+                        type="button"
+                        aria-label={`Zoom ${showcase.title} - ${section.title}`}
                         variants={mediaReveal}
-                        className={`relative w-full overflow-hidden rounded-md bg-shade ${
+                        className={`relative w-full appearance-none overflow-hidden rounded-md border-0 bg-shade p-0 ${
                           sectionImages.length > 1
                             ? imageIndex === 0
                               ? "aspect-video"
-                              : "aspect-[16/10]"
+                              : "aspect-16/10"
                             : "aspect-video"
-                        }`}
+                        } cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light`}
+                        onClick={() =>
+                          openZoomedImage(
+                            src,
+                            `${showcase.title} - ${section.title}`,
+                          )
+                        }
                       >
                         <Image
                           src={src}
                           alt={`${showcase.title} - ${section.title}`}
                           fill
                           sizes="(min-width: 1024px) 360px, 100vw"
-                          className="object-cover object-center"
+                          className="object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                         />
-                      </motion.div>
+                      </motion.button>
                     ))}
                   </motion.div>
                 )}
@@ -333,6 +374,49 @@ export default function ShowcaseDetailClient({
           </motion.nav>
         </article>
       </div>
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-sm md:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={zoomedImage.alt}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+          >
+            <motion.button
+              type="button"
+              aria-label="Close zoomed image"
+              className="absolute top-4 right-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur transition-colors hover:bg-shade focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              onClick={() => setZoomedImage(null)}
+            >
+              <X size={20} aria-hidden="true" />
+            </motion.button>
+
+            <motion.div
+              className="relative h-[82vh] w-full max-w-6xl"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src={zoomedImage.src}
+                alt={zoomedImage.alt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
