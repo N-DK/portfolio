@@ -77,7 +77,7 @@ export default function Profile() {
             className="flex items-center gap-4 pt-2"
           >
             <a
-              href="./resume/austinpham_cv.pdf"
+              href="./SOFTWARE_ENGINEER_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 hover:scale-105 active:scale-95 border"
