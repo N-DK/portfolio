@@ -1,59 +1,73 @@
 [
   {
-    "slug": "movie-web",
-    "title": "Movfix",
-    "summary": "A responsive movie discovery web app for browsing movies, TV shows, cast details, reviews, recommendations, and trailers.",
-    "coverImage": "/image/showcase/movie/movie-web.png",
+    "slug": "lumi",
+    "title": "LUMI",
+    "summary": "An AI-powered lofi reading platform that combines EPUB reading, synchronized TTS audiobook playback, relaxing music, and personalized reading progress.",
+    "description": "A full-stack reading platform built with Next.js and Node.js, allowing users to read EPUB books, listen to AI-generated audiobooks, enjoy lofi music, synchronize reading progress across devices, and personalize their reading experience.",
+    "coverImage": "/image/showcase/lumi/lumi.png",
+    "images": ["/image/showcase/lumi/lumi.png"],
     "techStack": [
-      "React.js",
-      "JavaScript",
-      "React Router DOM",
-      "SCSS Modules",
-      "Bootstrap",
-      "TMDB API",
-      "React Slick",
-      "Firebase Analytics",
-      "FontAwesome"
+      "Next.js",
+      "React",
+      "TypeScript",
+      "TailwindCSS",
+      "Zustand",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Google OAuth",
+      "Hugging Face",
+      "AI Text-to-Speech"
+    ],
+    "highlights": [
+      "Built a modern EPUB reading experience with customizable themes, fonts, spacing, reading progress, bookmarks, and persistent reading state.",
+      "Integrated AI Text-to-Speech streaming to generate audiobooks on demand with seamless playback and intelligent prefetching.",
+      "Implemented smooth audio playback using HTML Audio API with background preloading for uninterrupted listening.",
+      "Added Google OAuth authentication and synchronized user library, bookmarks, and reading progress across devices.",
+      "Built a responsive Discover page with search, categories, recently read books, and personalized recommendations.",
+      "Optimized performance by caching opened books and restoring reading position without reloading EPUB files.",
+      "Designed elegant UI animations using Framer Motion and responsive layouts optimized for desktop and mobile.",
+      "Deployed frontend on Vercel and AI TTS service on Hugging Face Spaces."
     ],
     "links": {
-      "demo": "https://movfix.khoango.cloud/",
-      "repo": "https://github.com/N-DK/movie-web"
+      "demo": "https://lumi.khoango.cloud/",
+      "repo": "https://github.com/N-DK/lumi"
     },
-    "intro": [
-      "Built a responsive movie discovery web app using React.js and the TMDB API, allowing users to browse movies and TV shows, search content, view ratings, cast information, reviews, recommendations, and watch trailers directly inside the app."
-    ],
-    "quote": null,
     "sections": [
       {
         "title": "Purpose of the project",
         "paragraphs": [
-          "I built this project because I enjoy watching movies and wanted to create a movie website with my own style and viewing experience.",
-          "The goal was to make a web app where users can discover movies, check ratings and reviews, watch trailers, and browse related content through an interface that I could customize based on my personal taste."
+          "I built LUMI because I wanted a reading platform that combines books, relaxing music, and AI-generated audiobooks into one seamless experience.",
+          "Instead of simply displaying EPUB files, my goal was to create a cozy reading environment where users can switch naturally between reading and listening while keeping their progress synchronized across sessions."
         ],
-        "images": ["/image/showcase/movie/movie-web-1.png"]
+        "images": [
+          "/image/showcase/lumi/lumi-1.png",
+          "/image/showcase/lumi/lumi-2.png"
+        ]
       },
       {
         "title": "The Process",
         "paragraphs": [
-          "The project started in July 2023. At first, I worked on it with a friend, but my friend mainly created the GitHub repository while I implemented most of the application.",
-          "This was my first real project after learning React.js, so it was a big challenge. I had to learn how to structure pages, manage routes, fetch data from an external API, and break the UI into reusable components.",
-          "I built pages for home, movie listing, TV shows, search results, genre filtering, movie detail, person detail, contact, and pricing. The app uses React Router for navigation and the TMDB API to load movie data dynamically."
+          "I designed both the frontend and backend architecture from scratch using Next.js and Node.js.",
+          "The reading engine was built around EPUB.js, with custom handling for themes, bookmarks, reading progress, page restoration, and persistent local caching.",
+          "To improve accessibility, I integrated an AI Text-to-Speech streaming service hosted on Hugging Face. The frontend streams audio while intelligently prefetching upcoming chapters to provide uninterrupted playback.",
+          "A large amount of time was spent optimizing the user experience by reducing unnecessary EPUB reloads, restoring reading state instantly, adding smooth page transitions, and synchronizing user data with the backend."
         ],
         "images": [
-          "/image/showcase/movie/movie-web-2.png",
-          "/image/showcase/movie/movie-web-3.png"
+          "/image/showcase/lumi/lumi-3.png",
+          "/image/showcase/lumi/lumi-4.png"
         ]
       },
       {
         "title": "Lesson learned",
         "paragraphs": [
-          "Learned how to build a complete React.js single-page application with multiple public routes using React Router DOM.",
-          "Practiced fetching and rendering real data from the TMDB API, including movies, TV shows, genres, cast, recommendations, videos, and reviews.",
-          "Built reusable UI components such as.",
-          "Implemented dynamic detail pages using URL params, allowing the same detail page to support both movies and TV shows.",
-          "Used SCSS Modules with classNames/bind to organize component-level styling and avoid class name conflicts.",
-          "Added interactive UI features such as pagination, load more, responsive sliders with React Slick, YouTube trailer modal playback, rating stars, loading states, and responsive layouts.",
-          "Learned the importance of consistent UI structure, data formatting, and separating pages/components to make the project easier to maintain."
+          "Learned how to architect a full-stack application using Next.js, Node.js, and MongoDB.",
+          "Improved state management skills using Zustand for handling books, reading progress, player state, and UI preferences.",
+          "Built a streaming AI Text-to-Speech pipeline and optimized audio buffering for smooth playback.",
+          "Learned performance optimization techniques such as client-side caching, state persistence, and minimizing unnecessary EPUB rendering.",
+          "Integrated Google OAuth authentication and implemented user-specific reading history and bookmarks.",
+          "Improved responsive UI design with TailwindCSS and Framer Motion while maintaining a clean and scalable component structure.",
+          "Gained practical experience deploying production services on Vercel and Hugging Face Spaces while managing environment variables and cloud integrations."
         ]
       }
     ]
@@ -123,6 +137,65 @@
           "Implemented drag-and-drop playlist reordering with @hello-pangea/dnd.",
           "Added Google OAuth login, favorite songs, and authenticated API requests using tokens from localStorage.",
           "Improved UI structure by splitting the app into reusable components such as."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "movie-web",
+    "title": "Movfix",
+    "summary": "A responsive movie discovery web app for browsing movies, TV shows, cast details, reviews, recommendations, and trailers.",
+    "coverImage": "/image/showcase/movie/movie-web.png",
+    "techStack": [
+      "React.js",
+      "JavaScript",
+      "React Router DOM",
+      "SCSS Modules",
+      "Bootstrap",
+      "TMDB API",
+      "React Slick",
+      "Firebase Analytics",
+      "FontAwesome"
+    ],
+    "links": {
+      "demo": "https://movfix.khoango.cloud/",
+      "repo": "https://github.com/N-DK/movie-web"
+    },
+    "intro": [
+      "Built a responsive movie discovery web app using React.js and the TMDB API, allowing users to browse movies and TV shows, search content, view ratings, cast information, reviews, recommendations, and watch trailers directly inside the app."
+    ],
+    "quote": null,
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "I built this project because I enjoy watching movies and wanted to create a movie website with my own style and viewing experience.",
+          "The goal was to make a web app where users can discover movies, check ratings and reviews, watch trailers, and browse related content through an interface that I could customize based on my personal taste."
+        ],
+        "images": ["/image/showcase/movie/movie-web-1.png"]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "The project started in July 2023. At first, I worked on it with a friend, but my friend mainly created the GitHub repository while I implemented most of the application.",
+          "This was my first real project after learning React.js, so it was a big challenge. I had to learn how to structure pages, manage routes, fetch data from an external API, and break the UI into reusable components.",
+          "I built pages for home, movie listing, TV shows, search results, genre filtering, movie detail, person detail, contact, and pricing. The app uses React Router for navigation and the TMDB API to load movie data dynamically."
+        ],
+        "images": [
+          "/image/showcase/movie/movie-web-2.png",
+          "/image/showcase/movie/movie-web-3.png"
+        ]
+      },
+      {
+        "title": "Lesson learned",
+        "paragraphs": [
+          "Learned how to build a complete React.js single-page application with multiple public routes using React Router DOM.",
+          "Practiced fetching and rendering real data from the TMDB API, including movies, TV shows, genres, cast, recommendations, videos, and reviews.",
+          "Built reusable UI components such as.",
+          "Implemented dynamic detail pages using URL params, allowing the same detail page to support both movies and TV shows.",
+          "Used SCSS Modules with classNames/bind to organize component-level styling and avoid class name conflicts.",
+          "Added interactive UI features such as pagination, load more, responsive sliders with React Slick, YouTube trailer modal playback, rating stars, loading states, and responsive layouts.",
+          "Learned the importance of consistent UI structure, data formatting, and separating pages/components to make the project easier to maintain."
         ]
       }
     ]
