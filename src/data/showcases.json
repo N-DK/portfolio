@@ -54,7 +54,7 @@
     "slug": "mlogistics-tms",
     "title": "mLogistics TMS",
     "summary": "A transportation management system for logistics companies: dispatching trips, tracking vehicles by GPS in real time, monitoring fuel, and reporting on drivers, vehicles, and contracts.",
-    "description": "A production logistics platform built during my internship at MID Vietnam, made of a React web dashboard, an Expo mobile app for drivers, and a set of Node.js microservices for system APIs, gateway, realtime MQTT, notifications, file storage, and AI-based OCR of weighing slips.",
+    "description": "A production logistics platform built at MID Vietnam, made of a React web dashboard, an Expo mobile app for drivers, and a set of Node.js microservices for system APIs, gateway, realtime MQTT, notifications, file storage, and AI-based OCR of weighing slips.",
     "coverImage": "/image/showcase/mlogistics/mlogistics.png",
     "images": [
       "/image/showcase/mlogistics/mlogistics.png"
