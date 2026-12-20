@@ -80,12 +80,13 @@
     "highlights": [
       "Built most of the core system API (sv-system): customers, contracts, routes, shipments, trips, vehicles, drivers, GPS devices, expenses, maintenance, and reports.",
       "Modeled trips that merge multiple shipments, with vehicle/driver assignment, photo-confirmed pickup and delivery, and a step-by-step trip timeline.",
-      "Computed road routes with OSRM and detected toll booths along the route to estimate trip cost and compare planned vs. actual paths.",
+      "Computed planned road routes with OSRM and detected toll booths along the route, and built a waterway map from OpenStreetMap data for river transport.",
       "Tracked fuel, distance, and duration per trip against configured limits, with approval flows for trips that exceed them.",
       "Built a dashboard with business metrics, trip status breakdowns, and top drivers, vehicles, and locations over selectable time ranges.",
       "Developed an API gateway with rate limiting, request proxying, and Keycloak-based authentication in front of the microservices.",
       "Implemented realtime vehicle data over MQTT and push notifications via Firebase, plus a static file service for trip photos.",
-      "Added an OCR service that reads weighing slips from photos using a vision LLM to fill in cargo weight automatically."
+      "Added an OCR service that reads weighing slips from photos using a vision LLM to fill in cargo weight automatically.",
+      "In production at one company, with 4 vehicles and more than 1,000 trips created."
     ],
     "sections": [
       {
@@ -101,7 +102,8 @@
       {
         "title": "The Process",
         "paragraphs": [
-          "I joined the project as a backend developer during my internship at MID Vietnam and became the main contributor to the system API, working in a layered Route → Controller → Service → Model structure on raw SQL over MySQL.",
+          "I worked on the project from March to July 2025, during my time as a backend engineer at MID Vietnam.",
+          "I was the main contributor to the system API, working in a layered Route → Controller → Service → Model structure on raw SQL over MySQL.",
           "The system is split into services: an API gateway, the core system API, an MQTT service for realtime device data, a notification service, a static file service, and a Python OCR service. Redis caches permissions and device data, and everything is deployed with Docker.",
           "On the web side I worked on the React dashboard, trip list, and trip detail screens, which show speed and fuel charts, a trip timeline with delivery photos, and the actual route drawn against the planned route on a map."
         ],
