@@ -3,10 +3,10 @@
     "slug": "gps-tracking-platform",
     "title": "GPS Tracking Platform",
     "summary": "A real-time fleet tracking platform for about 40,000 vehicles, with compliance reports, overspeed and fuel-theft alerts, and QCVN-compliant device management.",
-    "description": "Backend work at MID Vietnam on a production GPS tracking platform: Node.js microservices that ingest device data over MQTT, compute real-time reports and alerts, and deliver them to web and mobile clients. Screenshots are omitted to protect customer data.",
-    "coverImage": "/image/showcase/gps/gps-tracking.svg",
+    "description": "Backend work at MID Vietnam on a production GPS tracking platform: Node.js microservices that ingest device data over MQTT, compute real-time reports and alerts, and deliver them to web and mobile clients. Customer data in the screenshots is blurred.",
+    "coverImage": "/image/showcase/gps/gps-1.png",
     "images": [
-      "/image/showcase/gps/gps-tracking.svg"
+      "/image/showcase/gps/gps-1.png"
     ],
     "techStack": [
       "Node.js",
@@ -36,6 +36,9 @@
         "paragraphs": [
           "The platform tracks about 40,000 vehicles in real time for transport businesses in Vietnam. Besides showing where each vehicle is, it has to produce the reports required by Vietnamese transport regulations (QCVN) and warn operators about overspeeding, long continuous driving, missing driver cards, and fuel loss.",
           "I joined the platform team in August 2025 to build and maintain the backend services behind these features."
+        ],
+        "images": [
+          "/image/showcase/gps/gps-1.png"
         ]
       },
       {
@@ -45,6 +48,9 @@
           "For overspeed alerts I built a speed-limit check service on Redis that looks up the limit of the current street, including highway classification, from our self-hosted OpenStreetMap stack, and load-tested it before rollout.",
           "Fuel monitoring was the hardest part: raw sensor and GPS data is noisy, so I added noise filtering, per-vehicle locking around read-modify-write updates to avoid race conditions, slow-siphoning detection, and thresholds calibrated from real device logs.",
           "I also implemented QCVN 11 features such as QR-based device pairing, shared-user access and a firmware release workflow, and hardened the core system service against slow queries, connection leaks and weak passwords."
+        ],
+        "images": [
+          "/image/showcase/gps/gps-2.png"
         ]
       },
       {
