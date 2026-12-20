@@ -1,5 +1,64 @@
 [
   {
+    "slug": "gps-tracking-platform",
+    "title": "GPS Tracking Platform",
+    "summary": "A real-time fleet tracking platform for about 40,000 vehicles, with compliance reports, overspeed and fuel-theft alerts, and QCVN-compliant device management.",
+    "description": "Backend work at MID Vietnam on a production GPS tracking platform: Node.js microservices that ingest device data over MQTT, compute real-time reports and alerts, and deliver them to web and mobile clients. Screenshots are omitted to protect customer data.",
+    "coverImage": "/image/showcase/gps/gps-tracking.svg",
+    "images": [
+      "/image/showcase/gps/gps-tracking.svg"
+    ],
+    "techStack": [
+      "Node.js",
+      "TypeScript",
+      "Express.js",
+      "MQTT",
+      "Redis",
+      "MySQL",
+      "Socket.IO",
+      "Firebase Cloud Messaging",
+      "OpenStreetMap",
+      "Docker"
+    ],
+    "highlights": [
+      "Build and maintain Node.js microservices that ingest device data over MQTT, keep vehicle state in Redis and persist it to MySQL.",
+      "Develop real-time compliance reports and alerts (overspeed with per-street limits, continuous driving time, driving without a driver card, fuel summaries), delivered via MQTT, Socket.IO and Firebase.",
+      "Design refuel and fuel-theft detection: GPS noise filtering, per-vehicle locking of read-modify-write to prevent race conditions, slow-siphoning detection, and thresholds calibrated from real device logs.",
+      "Build a load-tested speed-limit check service on Redis, using road data (including highway classification) from the self-hosted OpenStreetMap stack.",
+      "Integrate AI camera alarms (e.g. camera blocked) from the CMS into the notification pipeline, with Redis TTL-based de-duplication to prevent alert spam.",
+      "Implement QCVN compliance features: QR-based device pairing, shared-user access, and a firmware release and update workflow.",
+      "Improve the core system service: MySQL max execution time, connection-leak fixes, device query optimization, pooled SMTP for OTP emails, and hardened password and IP-whitelist security.",
+      "Build a traffic-fine lookup service and a tool to re-sync GPS and fuel report data."
+    ],
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "The platform tracks about 40,000 vehicles in real time for transport businesses in Vietnam. Besides showing where each vehicle is, it has to produce the reports required by Vietnamese transport regulations (QCVN) and warn operators about overspeeding, long continuous driving, missing driver cards, and fuel loss.",
+          "I joined the platform team in August 2025 to build and maintain the backend services behind these features."
+        ]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "The system is a set of small Node.js services. Devices send data over MQTT; services keep each vehicle's latest state in Redis, persist history to MySQL, and push reports and alerts to clients through MQTT, Socket.IO and Firebase.",
+          "For overspeed alerts I built a speed-limit check service on Redis that looks up the limit of the current street, including highway classification, from our self-hosted OpenStreetMap stack, and load-tested it before rollout.",
+          "Fuel monitoring was the hardest part: raw sensor and GPS data is noisy, so I added noise filtering, per-vehicle locking around read-modify-write updates to avoid race conditions, slow-siphoning detection, and thresholds calibrated from real device logs.",
+          "I also implemented QCVN 11 features such as QR-based device pairing, shared-user access and a firmware release workflow, and hardened the core system service against slow queries, connection leaks and weak passwords."
+        ]
+      },
+      {
+        "title": "Lesson learned",
+        "paragraphs": [
+          "Learned to design services for a continuous stream of device data, where every millisecond and every database connection counts.",
+          "Learned how to handle concurrency in Node.js: per-key locking, idempotent updates and TTL-based de-duplication in Redis.",
+          "Learned that detection logic built on sensor data must be calibrated against real logs, not only designed on paper.",
+          "Gained experience reading regulations and turning them into concrete features and reports."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "geospatial-mapping-platform",
     "title": "Geospatial & Mapping Platform",
     "summary": "Updating the company's digital map address data after Vietnam's provincial administrative mergers, by adopting and extending Nominatim. Awarded for outstanding achievement by MID Vietnam.",
