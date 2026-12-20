@@ -1,11 +1,136 @@
 [
   {
+    "slug": "geospatial-mapping-platform",
+    "title": "Geospatial & Mapping Platform",
+    "summary": "Updating the company's digital map address data after Vietnam's provincial administrative mergers, by adopting and extending Nominatim. Awarded for outstanding achievement by MID Vietnam.",
+    "description": "An ongoing project at MID Vietnam on the company's digital map product: researching Nominatim, building the process to update address data after the provincial mergers, and collecting traffic-sign and speed-limit warning data.",
+    "coverImage": "/image/showcase/geospatial/award-team.png",
+    "images": [
+      "/image/showcase/geospatial/award-team.png"
+    ],
+    "techStack": [
+      "Nominatim",
+      "PostgreSQL",
+      "PostGIS",
+      "OpenStreetMap",
+      "SQL"
+    ],
+    "highlights": [
+      "Led the update of the company's address data after the provincial administrative mergers by researching and adopting Nominatim.",
+      "Studied Nominatim's source code and its PostgreSQL schema, fields and stored functions, as well as its address query logic, then built the process to update address data.",
+      "Result: the company is among the first in the market to offer up-to-date address data.",
+      "Now collecting and updating traffic-sign and speed-limit warning data."
+    ],
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "After Vietnam's provincial administrative mergers, many addresses in the company's digital map no longer matched the new provinces, districts, and wards.",
+          "The goal was to bring the address data up to date quickly and reliably, so the company's map and address search reflect the new administrative boundaries."
+        ]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "I led the work by researching and adopting Nominatim, the open-source geocoding engine for OpenStreetMap data.",
+          "I studied Nominatim's source code, its PostgreSQL schema, fields and stored functions, and how it resolves address queries, then built the process to update the address data on top of it.",
+          "As a result, the company is among the first in the market to offer up-to-date address data. The project is ongoing: I am now collecting and updating traffic-sign and speed-limit warning data."
+        ]
+      },
+      {
+        "title": "Award",
+        "paragraphs": [
+          "Outstanding Achievement in Research and Feature Enhancement of the Digital Map Product (Phase 1).",
+          "Awarded by MID VIETNAM COMPANY LIMITED, 10 Sep 2026."
+        ],
+        "images": [
+          "/image/showcase/geospatial/award-team.png",
+          "/image/showcase/geospatial/award.png"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mlogistics-tms",
+    "title": "mLogistics TMS",
+    "summary": "A transportation management system for logistics companies: dispatching trips, tracking vehicles by GPS in real time, monitoring fuel, and reporting on drivers, vehicles, and contracts.",
+    "description": "A production logistics platform built during my internship at MID Vietnam, made of a React web dashboard, an Expo mobile app for drivers, and a set of Node.js microservices for system APIs, gateway, realtime MQTT, notifications, file storage, and AI-based OCR of weighing slips.",
+    "coverImage": "/image/showcase/mlogistics/mlogistics.png",
+    "images": [
+      "/image/showcase/mlogistics/mlogistics.png"
+    ],
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Ant Design Pro",
+      "Zustand",
+      "Leaflet",
+      "React Native (Expo)",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Redis",
+      "MQTT",
+      "Firebase Cloud Messaging",
+      "Keycloak",
+      "FastAPI",
+      "Docker"
+    ],
+    "highlights": [
+      "Built most of the core system API (sv-system): customers, contracts, routes, shipments, trips, vehicles, drivers, GPS devices, expenses, maintenance, and reports.",
+      "Modeled trips that merge multiple shipments, with vehicle/driver assignment, photo-confirmed pickup and delivery, and a step-by-step trip timeline.",
+      "Computed road routes with OSRM and detected toll booths along the route to estimate trip cost and compare planned vs. actual paths.",
+      "Tracked fuel, distance, and duration per trip against configured limits, with approval flows for trips that exceed them.",
+      "Built a dashboard with business metrics, trip status breakdowns, and top drivers, vehicles, and locations over selectable time ranges.",
+      "Developed an API gateway with rate limiting, request proxying, and Keycloak-based authentication in front of the microservices.",
+      "Implemented realtime vehicle data over MQTT and push notifications via Firebase, plus a static file service for trip photos.",
+      "Added an OCR service that reads weighing slips from photos using a vision LLM to fill in cargo weight automatically."
+    ],
+    "sections": [
+      {
+        "title": "Purpose of the project",
+        "paragraphs": [
+          "mLogistics TMS is a transportation management system used by logistics companies to plan, dispatch, and monitor their fleet.",
+          "The goal was to give dispatchers one place to manage contracts and trips, follow every vehicle on the map, see fuel and distance against limits, and give drivers a mobile app to confirm pickups and deliveries with photos."
+        ],
+        "images": [
+          "/image/showcase/mlogistics/mlogistics.png"
+        ]
+      },
+      {
+        "title": "The Process",
+        "paragraphs": [
+          "I joined the project as a backend developer during my internship at MID Vietnam and became the main contributor to the system API, working in a layered Route → Controller → Service → Model structure on raw SQL over MySQL.",
+          "The system is split into services: an API gateway, the core system API, an MQTT service for realtime device data, a notification service, a static file service, and a Python OCR service. Redis caches permissions and device data, and everything is deployed with Docker.",
+          "On the web side I worked on the React dashboard, trip list, and trip detail screens, which show speed and fuel charts, a trip timeline with delivery photos, and the actual route drawn against the planned route on a map."
+        ],
+        "images": [
+          "/image/showcase/mlogistics/mlogistics-1.png",
+          "/image/showcase/mlogistics/mlogistics-2.png"
+        ]
+      },
+      {
+        "title": "Lesson learned",
+        "paragraphs": [
+          "Learned how a real production system is split into services and how a gateway, cache, and message broker fit together.",
+          "Gained experience designing relational schemas and writing raw SQL for complex reporting queries.",
+          "Worked with GPS and map data: routing, geofencing, toll detection, and comparing planned and actual routes.",
+          "Learned to work with realtime data over MQTT and to deliver push notifications reliably.",
+          "Practiced working in a team on a shared codebase with GitLab, code reviews, and Docker-based deployments."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "lumi",
     "title": "LUMI",
     "summary": "An AI-powered lofi reading platform that combines EPUB reading, synchronized TTS audiobook playback, relaxing music, and personalized reading progress.",
     "description": "A full-stack reading platform built with Next.js and Node.js, allowing users to read EPUB books, listen to AI-generated audiobooks, enjoy lofi music, synchronize reading progress across devices, and personalize their reading experience.",
     "coverImage": "/image/showcase/lumi/lumi.png",
-    "images": ["/image/showcase/lumi/lumi.png"],
+    "images": [
+      "/image/showcase/lumi/lumi.png"
+    ],
     "techStack": [
       "Next.js",
       "React",
@@ -78,7 +203,9 @@
     "summary": "A personal music streaming web app for browsing, searching, playing, liking, downloading songs, and viewing synchronized lyrics.",
     "description": "A React.js music web application built with a custom backend API, featuring playlist browsing, artist pages, music playback, lyrics, search, Google login, and a custom player UI.",
     "coverImage": "/image/showcase/music/image.png",
-    "images": ["/image/showcase/music/image.png"],
+    "images": [
+      "/image/showcase/music/image.png"
+    ],
     "techStack": [
       "React.js",
       "React Router DOM",
@@ -172,7 +299,9 @@
           "I built this project because I enjoy watching movies and wanted to create a movie website with my own style and viewing experience.",
           "The goal was to make a web app where users can discover movies, check ratings and reviews, watch trailers, and browse related content through an interface that I could customize based on my personal taste."
         ],
-        "images": ["/image/showcase/movie/movie-web-1.png"]
+        "images": [
+          "/image/showcase/movie/movie-web-1.png"
+        ]
       },
       {
         "title": "The Process",

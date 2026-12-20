@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+const MAX_TAGS = 7;
+
 type ShowcaseItemProps = {
   title: string;
   des: string;
@@ -70,7 +72,13 @@ export default function ShowcaseItem({
               }}
               transition={{ duration: 0.3, delay: 0.1, ease: "easeOut" }}
             >
-              {techStack.map((tag) => (
+              {/* Giới hạn số tag để không tràn khỏi ảnh */}
+              {[
+                ...techStack.slice(0, MAX_TAGS),
+                ...(techStack.length > MAX_TAGS
+                  ? [`+${techStack.length - MAX_TAGS}`]
+                  : []),
+              ].map((tag) => (
                 <span
                   key={tag}
                   className="text-[.7em] inline-block bg-transparent text-white font-medium border-2 border-white py-[.2em] px-[1em] rounded-full mr-[.5em] mb-[.5em]"
